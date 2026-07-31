@@ -79,7 +79,7 @@ export function formatBatchMessage(jobs: Job[]): string {
   }
 
   if (jobs.length > 10) {
-    lines.push(`\\.\.\. and ${jobs.length - 10} more`);
+    lines.push(`\\... and ${jobs.length - 10} more`);
   }
 
   return lines.join('\n');

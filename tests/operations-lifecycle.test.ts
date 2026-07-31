@@ -3,7 +3,7 @@ import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createAdminServer } from '../src/server.mts';
-import { createServiceLifecycle } from '../src/operations';
+import { createServiceLifecycle, parseShutdownTimeout } from '../src/operations';
 import { ConfigRepository } from '../src/storage/config-repository';
 import { DatabaseManager } from '../src/storage/database';
 import type { RuntimeConfiguration } from '../src/config/runtime';
@@ -85,6 +85,28 @@ describe('container operational lifecycle', () => {
     });
 
     expect(await lifecycle.shutdown()).toBe(1);
+  });
+
+  it.each([
+    ['non-numeric', 'not-a-number'],
+    ['zero', '0'],
+    ['negative', '-1'],
+  ])('rejects a %s shutdown timeout before lifecycle startup', (_label, value) => {
+    expect(() => parseShutdownTimeout(value)).toThrow('SHUTDOWN_TIMEOUT_MS must be a positive finite number');
+  });
+
+  it('uses the default shutdown timeout when it is omitted', () => {
+    expect(parseShutdownTimeout(undefined)).toBe(15_000);
+  });
+
+  it('rejects invalid lifecycle timeout configuration', () => {
+    expect(() => createServiceLifecycle({
+      configuration: { status: () => ({ ok: true }) },
+      database: { isHealthy: () => true, close() {} },
+      scheduler: { stop() {} },
+      server: { close() {} },
+      shutdownTimeoutMs: Number.NaN,
+    })).toThrow('SHUTDOWN_TIMEOUT_MS must be a positive finite number');
   });
 
   it('declares a non-root private Docker runtime with persistent data and distinct health checks', () => {

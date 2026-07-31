@@ -29,7 +29,19 @@ export interface ServiceLifecycle {
   shutdown(): Promise<number>;
 }
 
-const DEFAULT_SHUTDOWN_TIMEOUT_MS = 15_000;
+export const DEFAULT_SHUTDOWN_TIMEOUT_MS = 15_000;
+
+export function parseShutdownTimeout(value: string | undefined): number {
+  return validateShutdownTimeout(value === undefined ? undefined : Number(value));
+}
+
+function validateShutdownTimeout(value: number | undefined): number {
+  const timeoutMs = value ?? DEFAULT_SHUTDOWN_TIMEOUT_MS;
+  if (!Number.isFinite(timeoutMs) || timeoutMs <= 0) {
+    throw new Error('SHUTDOWN_TIMEOUT_MS must be a positive finite number');
+  }
+  return timeoutMs;
+}
 
 function closeServer(server: CloseableServer): Promise<void> {
   return new Promise((resolve) => server.close(resolve));
@@ -40,6 +52,7 @@ function timeoutAfter(timeoutMs: number): Promise<false> {
 }
 
 export function createServiceLifecycle(dependencies: ServiceLifecycleDependencies): ServiceLifecycle {
+  const shutdownTimeoutMs = validateShutdownTimeout(dependencies.shutdownTimeoutMs);
   let accepting = true;
   const ready = (): boolean => {
     try {
@@ -56,7 +69,7 @@ export function createServiceLifecycle(dependencies: ServiceLifecycleDependencie
       await closeServer(dependencies.server);
       return true;
     })();
-    const completed = await Promise.race([drained, timeoutAfter(dependencies.shutdownTimeoutMs ?? DEFAULT_SHUTDOWN_TIMEOUT_MS)]);
+    const completed = await Promise.race([drained, timeoutAfter(shutdownTimeoutMs)]);
     if (!completed) return 1;
     dependencies.database.close();
     return 0;

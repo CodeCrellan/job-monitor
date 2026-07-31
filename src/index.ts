@@ -4,25 +4,49 @@
  */
 
 import 'dotenv/config';
-import { loadConfig, loadCompanies, loadFilters, validateConfig } from './config';
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { loadConfig, validateConfig } from './config';
+import { loadBootstrapConfiguration } from './config/runtime';
 import { createDatabase } from './storage/database';
 import { createRepository } from './storage/repository';
+import { ConfigRepository } from './storage/config-repository';
 import { createScrapers } from './scrapers';
 import { Pipeline } from './pipeline';
 import { createTelegramNotifier } from './notifications/telegram';
-import { Scheduler } from './scheduler';
+import { Scheduler, type CycleRuntime } from './scheduler';
+import type { RuntimeConfiguration } from './config/runtime';
+import { createServiceLifecycle, parseShutdownTimeout, type ServiceLifecycle } from './operations';
+
+interface AstroHost {
+  createAstroAdminServer: (dependencies: import('./server.mjs').ServerDependencies) => Promise<import('node:http').Server>;
+}
+
+const importEsm = Function('specifier', 'return import(specifier)') as unknown as (specifier: string) => Promise<unknown>;
+
+function isAstroHost(value: unknown): value is AstroHost {
+  return typeof value === 'object' && value !== null && 'createAstroAdminServer' in value && typeof value.createAstroAdminServer === 'function';
+}
+
+function listen(server: import('node:http').Server, port: number, host: string): Promise<void> {
+  return new Promise((resolve, reject) => {
+    server.once('error', reject);
+    server.listen(port, host, () => {
+      server.off('error', reject);
+      resolve();
+    });
+  });
+}
 
 async function main(): Promise<void> {
   console.log('Job Monitor starting...');
   console.log('');
 
   try {
+    const shutdownTimeoutMs = parseShutdownTimeout(process.env.SHUTDOWN_TIMEOUT_MS);
     // 1. Load configuration
     console.log('Loading configuration...');
     const appConfig = loadConfig();
-    const companies = loadCompanies();
-    const filters = loadFilters();
-    
     validateConfig(appConfig);
     console.log('  Config loaded');
 
@@ -30,28 +54,38 @@ async function main(): Promise<void> {
     console.log('Initializing database...');
     const db = createDatabase(appConfig.storage.dbPath);
     const repository = createRepository(db);
+    const configuration = new ConfigRepository(db);
+    let activeConfiguration = configuration.status();
+    if (!activeConfiguration.ok && activeConfiguration.code === 'CONFIGURATION_UNAVAILABLE') {
+      try {
+        activeConfiguration = configuration.bootstrap(loadBootstrapConfiguration());
+      } catch {
+        activeConfiguration = configuration.status();
+      }
+    }
     console.log('  Database ready');
 
-    // 3. Create scrapers
-    console.log('Creating scrapers...');
-    const scrapers = createScrapers(companies);
-    console.log(`  ${scrapers.length} scrapers created`);
-
-    // 4. Create pipeline
-    console.log('Creating pipeline...');
-    const pipeline = new Pipeline(repository, {
-      keywordConfig: filters,
-      experienceConfig: filters.experience,
-      locationConfig: filters.location,
+    const createRuntime = (runtime: Readonly<RuntimeConfiguration>): CycleRuntime => ({
+      scrapers: createScrapers(runtime.companies),
+      pipeline: new Pipeline(repository, {
+        keywordConfig: runtime.filters,
+        experienceConfig: runtime.filters.experience,
+        locationConfig: runtime.filters.location,
+      }),
     });
-    console.log('  Pipeline ready');
+    const activeRuntime = activeConfiguration.revision ? createRuntime(activeConfiguration.revision.payload) : undefined;
+    if (activeRuntime) {
+      console.log(`  ${activeRuntime.scrapers.length} scrapers created`);
+      console.log('  Pipeline ready');
+    }
 
     // Log filters status
-    if (filters.experience?.enabled) {
-      console.log(`  Experience filter: max ${filters.experience.maxYears} years`);
+    if (activeConfiguration.revision?.payload.filters.experience?.enabled) {
+      console.log(`  Experience filter: max ${activeConfiguration.revision.payload.filters.experience.maxYears} years`);
     }
-    if (filters.location?.enabled) {
-      console.log(`  Location filter: ${filters.location.userCountry}, remote=${filters.location.allowRemote}, visa=${filters.location.allowVisaSponsorship}`);
+    if (activeConfiguration.revision?.payload.filters.location?.enabled) {
+      const location = activeConfiguration.revision.payload.filters.location;
+      console.log(`  Location filter: ${location.userCountry}, remote=${location.allowRemote}, visa=${location.allowVisaSponsorship}`);
     }
 
     // 5. Create notification service
@@ -61,19 +95,37 @@ async function main(): Promise<void> {
 
     // 6. Create and start scheduler
     console.log('Starting scheduler...');
-    const scheduler = new Scheduler(
-      scrapers,
-      pipeline,
+    const scheduler = activeRuntime ? new Scheduler(
+      activeRuntime.scrapers,
+      activeRuntime.pipeline,
       notifier,
       repository,
       appConfig.schedule,
-      appConfig.storage.retentionDays
-    );
-    scheduler.start();
-
-    // 7. Run an initial RSS cycle immediately on startup
-    console.log('Running initial cycle...');
-    await scheduler.runNow('rss');
+      appConfig.storage.retentionDays,
+      { configuration, createRuntime }
+    ) : undefined;
+    let schedulerAccepting = false;
+    let lifecycle: ServiceLifecycle | undefined;
+    const hostModule = await importEsm(pathToFileURL(join(__dirname, 'astro-host.mjs')).href);
+    if (!isAstroHost(hostModule)) throw new Error('Astro server host is unavailable; run pnpm run build.');
+    const server = await hostModule.createAstroAdminServer({
+      configuration,
+      database: db,
+      readiness: () => schedulerAccepting && lifecycle?.ready() === true,
+    });
+    lifecycle = createServiceLifecycle({
+      configuration,
+      database: db,
+      scheduler: scheduler ?? { stop() {} },
+      server,
+      shutdownTimeoutMs,
+    });
+    await listen(server, Number(process.env.ADMIN_PORT ?? '3000'), process.env.ADMIN_HOST ?? '127.0.0.1');
+    if (scheduler) {
+      scheduler.start();
+      schedulerAccepting = true;
+      void scheduler.runNow('rss');
+    }
 
     console.log('');
     console.log('Job Monitor is running!');
@@ -83,9 +135,7 @@ async function main(): Promise<void> {
     // Handle graceful shutdown
     const shutdown = () => {
       console.log('Shutting down...');
-      scheduler.stop();
-      db.close();
-      process.exit(0);
+      void lifecycle?.shutdown().then((exitCode) => process.exit(exitCode));
     };
 
     process.on('SIGINT', shutdown);

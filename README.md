@@ -33,14 +33,15 @@ Sin costo en fuentes de datos — solo APIs públicas y gratuitas.
 # 1. Clonar e instalar
 git clone https://github.com/CodeCrellan/job-monitor.git
 cd job-monitor
-npm install
+corepack enable
+pnpm install --frozen-lockfile
 
 # 2. Configurar Telegram (ver sección "Configurar Telegram" abajo)
 cp .env.example .env
 
 # 3. Ejecutar
-npm run dev          # desarrollo (hot-reload)
-npm start            # producción
+pnpm run dev          # desarrollo (hot-reload)
+pnpm start            # producción
 ```
 
 ### Configurar Telegram
@@ -196,20 +197,20 @@ storage:
 
 | Comando           | Descripción                              |
 | ----------------- | ---------------------------------------- |
-| `npm run dev`     | Desarrollo con hot-reload (tsx watch) — reinicia solo al cambiar código |
-| `npm start`       | Producción desde `dist/` (correr `npm run build` primero)              |
-| `npm run build`   | Compilar TypeScript a `dist/`                                           |
-| `npm test`        | Tests en watch mode (para desarrollo)     |
-| `npm run test:run`| Tests una sola vez (para CI / verificar)  |
-| `npm run lint`    | ESLint — revisa código                    |
-| `npm run clean`   | Borra `dist/`                             |
+| `pnpm run dev`     | Desarrollo con hot-reload (tsx watch) — reinicia solo al cambiar código |
+| `pnpm start`       | Producción desde `dist/` (correr `pnpm run build` primero)              |
+| `pnpm run build`   | Compilar TypeScript a `dist/`                                           |
+| `pnpm test`        | Tests en watch mode (para desarrollo)     |
+| `pnpm test:run`    | Tests una sola vez (para CI / verificar)  |
+| `pnpm run lint`    | ESLint — revisa código                    |
+| `pnpm run clean`   | Borra `dist/`                             |
 
-> 💡 **Flujo típico**: `npm run dev` para probar cambios, `npm run build && npm start` para producción. Si lo dejás corriendo con `./start.sh`, primero hacé `npm run build`.
+> 💡 **Flujo típico**: `pnpm run dev` para probar cambios, `pnpm run build && pnpm start` para producción. Si lo dejás corriendo con `./start.sh`, primero hacé `pnpm run build`.
 
 ## Tests
 
 ```bash
-npm run test:run
+pnpm test:run
 ```
 
 ```
@@ -247,6 +248,30 @@ src/
 ```
 
 ## Deploy
+
+### Docker Compose operations
+
+Docker Compose is the supported persistent deployment. It publishes the admin
+service only to `127.0.0.1:3000`; place a private TLS proxy in front of it
+instead of exposing the port publicly.
+
+```bash
+cp .env.example .env
+mkdir -p secrets
+node -e "const { randomBytes, scryptSync } = require('node:crypto'); const salt = randomBytes(16); const hash = scryptSync(process.argv[1], salt, 32, { N: 16384, r: 8, p: 1, maxmem: 32 * 1024 * 1024 }); console.log(['scrypt',16384,8,1,salt.toString('base64'),hash.toString('base64')].join('$'))" 'choose-a-long-password' > secrets/admin-password-hash
+# Set ADMIN_PASSWORD_HASH_FILE to this absolute file path in .env, then set Telegram values.
+docker compose up --build -d
+curl --fail http://127.0.0.1:3000/health/live
+curl --fail http://127.0.0.1:3000/health/ready
+```
+
+`job-monitor-data` retains SQLite data, WAL, and revision history across
+restarts. YAML files bootstrap an empty database only; once initialized, the
+persisted revision is authoritative. Liveness only proves the process is up;
+readiness also requires valid persisted configuration, a healthy database, and
+scheduler admission. `docker compose stop` sends SIGTERM: the service becomes
+unready, stops new cycles, drains active work, then closes SQLite. A drain
+timeout exits nonzero so orchestration can report the failed shutdown.
 
 Opciones gratuitas recomendadas:
 

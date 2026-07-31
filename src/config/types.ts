@@ -100,6 +100,11 @@ export interface KeywordConfig {
   location?: LocationConfig;
 }
 
+export interface RuntimeConfiguration {
+  companies: CompanyConfig;
+  filters: KeywordConfig;
+}
+
 /**
  * Experience filtering configuration
  */

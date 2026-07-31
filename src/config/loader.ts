@@ -10,6 +10,7 @@ import type {
   AppConfig,
   CompanyConfig,
   KeywordConfig,
+  RuntimeConfiguration,
 } from './types';
 
 /**
@@ -99,6 +100,10 @@ export function loadCompanies(configDir: string = './config'): CompanyConfig {
  */
 export function loadFilters(configDir: string = './config'): KeywordConfig {
   return loadYamlFile<KeywordConfig>(join(configDir, 'filters.yaml'));
+}
+
+export function loadRuntimeConfiguration(configDir: string = './config'): RuntimeConfiguration {
+  return { companies: loadCompanies(configDir), filters: loadFilters(configDir) };
 }
 
 /**

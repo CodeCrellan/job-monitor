@@ -17,6 +17,25 @@ export class ConfigRepository {
   history(): ConfigRevision[] { return (this.manager.getDatabase().prepare('SELECT * FROM config_revisions ORDER BY id').all() as RevisionRow[]).map((row) => this.toRevision(row)); }
   state(): ConfigurationState { const row = this.manager.getDatabase().prepare('SELECT active_revision_id, head_revision_id, pending_revision_id FROM config_state WHERE id = 1').get() as StateRow | undefined; return { activeRevisionId: row?.active_revision_id ?? null, headRevisionId: row?.head_revision_id ?? null, pendingRevisionId: row?.pending_revision_id ?? null }; }
   status(): ConfigurationResult { const state = this.state(); if (!state.headRevisionId || !state.activeRevisionId) return this.failure(this.history().length ? RESULT.INVALID_PERSISTED_CONFIG : RESULT.CONFIGURATION_UNAVAILABLE); try { return this.success(this.revision(state.activeRevisionId), 'persisted'); } catch { return this.failure(RESULT.INVALID_PERSISTED_CONFIG); } }
+  activatePending(): ConfigurationResult {
+    const db = this.manager.getDatabase();
+    let transactionOpen = false;
+    try {
+      db.exec('BEGIN IMMEDIATE');
+      transactionOpen = true;
+      const state = this.state();
+      if (!state.activeRevisionId) throw new Error('active configuration unavailable');
+      const revision = this.revision(state.pendingRevisionId ?? state.activeRevisionId);
+      if (state.pendingRevisionId) db.prepare('UPDATE config_state SET active_revision_id = ?, pending_revision_id = NULL WHERE id = 1').run(revision.id);
+      db.exec('COMMIT');
+      return this.success(revision, 'activated');
+    } catch {
+      if (transactionOpen) {
+        try { db.exec('ROLLBACK'); } catch { /* Preserve the original deterministic failure. */ }
+      }
+      return this.failure(RESULT.INVALID_PERSISTED_CONFIG);
+    }
+  }
   bootstrap(yaml: RuntimeConfiguration): ConfigurationResult { const existing = this.status(); if (existing.ok || existing.code === RESULT.INVALID_PERSISTED_CONFIG) return existing; return this.write(yaml, null, 'bootstrap', null, true); }
   save(payload: RuntimeConfiguration, expectedHeadRevisionId: number, actor = 'system', requestId: string | null = null): ConfigurationResult { return this.write(payload, expectedHeadRevisionId, actor, requestId, false); }
   restore(revisionId: number, expectedHeadRevisionId: number, actor = 'system', requestId: string | null = null): ConfigurationResult { const revision = this.manager.getDatabase().prepare('SELECT * FROM config_revisions WHERE id = ?').get(revisionId) as RevisionRow | undefined; if (!revision) return this.failure(RESULT.REVISION_NOT_FOUND); try { return this.write(this.toRevision(revision).payload, expectedHeadRevisionId, actor, requestId, false, revisionId); } catch { return this.failure(RESULT.INVALID_PERSISTED_CONFIG); } }

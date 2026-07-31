@@ -4,13 +4,16 @@
  */
 
 import 'dotenv/config';
-import { loadConfig, loadCompanies, loadFilters, validateConfig } from './config';
+import { loadConfig, validateConfig } from './config';
+import { loadBootstrapConfiguration } from './config/runtime';
 import { createDatabase } from './storage/database';
 import { createRepository } from './storage/repository';
+import { ConfigRepository } from './storage/config-repository';
 import { createScrapers } from './scrapers';
 import { Pipeline } from './pipeline';
 import { createTelegramNotifier } from './notifications/telegram';
-import { Scheduler } from './scheduler';
+import { Scheduler, type CycleRuntime } from './scheduler';
+import type { RuntimeConfiguration } from './config/runtime';
 
 async function main(): Promise<void> {
   console.log('Job Monitor starting...');
@@ -20,9 +23,6 @@ async function main(): Promise<void> {
     // 1. Load configuration
     console.log('Loading configuration...');
     const appConfig = loadConfig();
-    const companies = loadCompanies();
-    const filters = loadFilters();
-    
     validateConfig(appConfig);
     console.log('  Config loaded');
 
@@ -30,28 +30,30 @@ async function main(): Promise<void> {
     console.log('Initializing database...');
     const db = createDatabase(appConfig.storage.dbPath);
     const repository = createRepository(db);
+    const configuration = new ConfigRepository(db);
+    const activeConfiguration = configuration.bootstrap(loadBootstrapConfiguration());
+    if (!activeConfiguration.ok || !activeConfiguration.revision) throw new Error(`Runtime configuration unavailable: ${activeConfiguration.code}`);
     console.log('  Database ready');
 
-    // 3. Create scrapers
-    console.log('Creating scrapers...');
-    const scrapers = createScrapers(companies);
-    console.log(`  ${scrapers.length} scrapers created`);
-
-    // 4. Create pipeline
-    console.log('Creating pipeline...');
-    const pipeline = new Pipeline(repository, {
-      keywordConfig: filters,
-      experienceConfig: filters.experience,
-      locationConfig: filters.location,
+    const createRuntime = (runtime: Readonly<RuntimeConfiguration>): CycleRuntime => ({
+      scrapers: createScrapers(runtime.companies),
+      pipeline: new Pipeline(repository, {
+        keywordConfig: runtime.filters,
+        experienceConfig: runtime.filters.experience,
+        locationConfig: runtime.filters.location,
+      }),
     });
+    const activeRuntime = createRuntime(activeConfiguration.revision.payload);
+    console.log(`  ${activeRuntime.scrapers.length} scrapers created`);
     console.log('  Pipeline ready');
 
     // Log filters status
-    if (filters.experience?.enabled) {
-      console.log(`  Experience filter: max ${filters.experience.maxYears} years`);
+    if (activeConfiguration.revision.payload.filters.experience?.enabled) {
+      console.log(`  Experience filter: max ${activeConfiguration.revision.payload.filters.experience.maxYears} years`);
     }
-    if (filters.location?.enabled) {
-      console.log(`  Location filter: ${filters.location.userCountry}, remote=${filters.location.allowRemote}, visa=${filters.location.allowVisaSponsorship}`);
+    if (activeConfiguration.revision.payload.filters.location?.enabled) {
+      const location = activeConfiguration.revision.payload.filters.location;
+      console.log(`  Location filter: ${location.userCountry}, remote=${location.allowRemote}, visa=${location.allowVisaSponsorship}`);
     }
 
     // 5. Create notification service
@@ -62,12 +64,13 @@ async function main(): Promise<void> {
     // 6. Create and start scheduler
     console.log('Starting scheduler...');
     const scheduler = new Scheduler(
-      scrapers,
-      pipeline,
+      activeRuntime.scrapers,
+      activeRuntime.pipeline,
       notifier,
       repository,
       appConfig.schedule,
-      appConfig.storage.retentionDays
+      appConfig.storage.retentionDays,
+      { configuration, createRuntime }
     );
     scheduler.start();
 

@@ -9,6 +9,8 @@ import type { Pipeline } from '../pipeline';
 import type { INotificationService } from '../notifications/types';
 import type { IJobRepository } from '../storage/types';
 import { getScrapersByType } from '../scrapers';
+import type { RuntimeConfiguration } from '../config/runtime';
+import type { ConfigRepository, ConfigurationResult } from '../storage/config-repository';
 
 /**
  * Scheduler configuration
@@ -17,6 +19,28 @@ export interface SchedulerConfig {
   ats: string;
   rss: string;
   cleanup: string;
+}
+
+export interface CycleRuntime {
+  scrapers: ISourceFetcher[];
+  pipeline: Pipeline;
+}
+
+interface SchedulerDependencies {
+  configuration: Pick<ConfigRepository, 'activatePending' | 'status'>;
+  createRuntime: (configuration: Readonly<RuntimeConfiguration>) => CycleRuntime;
+}
+
+function immutableSnapshot(configuration: RuntimeConfiguration): Readonly<RuntimeConfiguration> {
+  return deepFreeze(JSON.parse(JSON.stringify(configuration)) as RuntimeConfiguration);
+}
+
+function deepFreeze<T>(value: T): T {
+  if (typeof value === 'object' && value !== null) {
+    Object.freeze(value);
+    Object.values(value).forEach((entry) => deepFreeze(entry));
+  }
+  return value;
 }
 
 /**
@@ -32,7 +56,8 @@ export class Scheduler {
     private notifier: INotificationService,
     private repository: IJobRepository,
     private config: SchedulerConfig,
-    private retentionDays: number
+    private retentionDays: number,
+    private dependencies?: SchedulerDependencies
   ) {}
 
   /**
@@ -81,11 +106,12 @@ export class Scheduler {
       return;
     }
 
+    const runtime = this.admitRuntime();
     this.running.add(key);
     console.log(`[${type}] Starting cycle at ${new Date().toISOString()}`);
 
     try {
-      const subset = getScrapersByType(this.scrapers, type);
+      const subset = getScrapersByType(runtime.scrapers, type);
       let totalNew = 0;
 
       // Send batch separator header
@@ -99,7 +125,7 @@ export class Scheduler {
           const rawJobs = await scraper.fetch();
           console.log(`[${type}] ${scraper.name}: fetched ${rawJobs.length} jobs`);
 
-          const newJobs = await this.pipeline.process(rawJobs);
+          const newJobs = await runtime.pipeline.process(rawJobs);
           console.log(`[${type}] ${scraper.name}: ${newJobs.length} new jobs`);
 
           for (const job of newJobs) {
@@ -132,6 +158,19 @@ export class Scheduler {
    */
   async runNow(type: 'ats' | 'rss'): Promise<void> {
     await this.runCycle(type);
+  }
+
+  private admitRuntime(): CycleRuntime {
+    if (!this.dependencies) return { scrapers: this.scrapers, pipeline: this.pipeline };
+    const result = this.running.size === 0
+      ? this.dependencies.configuration.activatePending()
+      : this.dependencies.configuration.status();
+    return this.runtimeFrom(result);
+  }
+
+  private runtimeFrom(result: ConfigurationResult): CycleRuntime {
+    if (!result.ok || !result.revision) throw new Error(`Configuration activation failed: ${result.code}`);
+    return this.dependencies!.createRuntime(immutableSnapshot(result.revision.payload));
   }
 }
 

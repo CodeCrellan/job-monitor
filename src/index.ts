@@ -16,7 +16,7 @@ import { Pipeline } from './pipeline';
 import { createTelegramNotifier } from './notifications/telegram';
 import { Scheduler, type CycleRuntime } from './scheduler';
 import type { RuntimeConfiguration } from './config/runtime';
-import { createServiceLifecycle, type ServiceLifecycle } from './operations';
+import { createServiceLifecycle, parseShutdownTimeout, type ServiceLifecycle } from './operations';
 
 interface AstroHost {
   createAstroAdminServer: (dependencies: import('./server.mjs').ServerDependencies) => Promise<import('node:http').Server>;
@@ -43,6 +43,7 @@ async function main(): Promise<void> {
   console.log('');
 
   try {
+    const shutdownTimeoutMs = parseShutdownTimeout(process.env.SHUTDOWN_TIMEOUT_MS);
     // 1. Load configuration
     console.log('Loading configuration...');
     const appConfig = loadConfig();
@@ -117,7 +118,7 @@ async function main(): Promise<void> {
       database: db,
       scheduler: scheduler ?? { stop() {} },
       server,
-      shutdownTimeoutMs: Number(process.env.SHUTDOWN_TIMEOUT_MS ?? '15000'),
+      shutdownTimeoutMs,
     });
     await listen(server, Number(process.env.ADMIN_PORT ?? '3000'), process.env.ADMIN_HOST ?? '127.0.0.1');
     if (scheduler) {

@@ -76,7 +76,7 @@ export class Scheduler {
     this.tasks.push(rssTask);
 
     // Cleanup (weekly)
-    const cleanupTask = cron.schedule(this.config.cleanup, () => this.cleanup());
+    const cleanupTask = cron.schedule(this.config.cleanup, () => this.trackCleanup());
     this.tasks.push(cleanupTask);
 
     console.log('Scheduler started');
@@ -166,12 +166,23 @@ export class Scheduler {
   }
 
   private async trackCycle(type: 'ats' | 'rss'): Promise<void> {
-    const cycle = this.runCycle(type);
-    this.cycles.add(cycle);
+    await this.track(this.runCycle(type));
+  }
+
+  private async trackCleanup(): Promise<void> {
+    const cleanup = this.cleanup().then(
+      () => undefined,
+      (error: unknown) => console.error('Cleanup failed:', error)
+    );
+    await this.track(cleanup);
+  }
+
+  private async track(work: Promise<void>): Promise<void> {
+    this.cycles.add(work);
     try {
-      await cycle;
+      await work;
     } finally {
-      this.cycles.delete(cycle);
+      this.cycles.delete(work);
     }
   }
 

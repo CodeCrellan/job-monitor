@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { mkdtempSync, rmSync } from 'fs';
 import { tmpdir } from 'os';
 import { join } from 'path';
@@ -7,9 +7,21 @@ import type { INotificationService } from '../src/notifications/types';
 import type { Pipeline } from '../src/pipeline';
 import type { RawJob } from '../src/scrapers/types';
 import { Scheduler, type CycleRuntime } from '../src/scheduler';
+import { createServiceLifecycle } from '../src/operations';
 import { ConfigRepository } from '../src/storage/config-repository';
 import { DatabaseManager } from '../src/storage/database';
 import type { IJobRepository } from '../src/storage/types';
+
+const cronMock = vi.hoisted(() => ({ callbacks: [] as Array<() => void> }));
+
+vi.mock('node-cron', () => ({
+  default: {
+    schedule: (_expression: string, callback: () => void) => {
+      cronMock.callbacks.push(callback);
+      return { stop() {} };
+    },
+  },
+}));
 
 const directories: string[] = [];
 const managers: DatabaseManager[] = [];
@@ -66,6 +78,7 @@ function createScheduler(store: ConfigRepository, fetch: () => Promise<RawJob[]>
 }
 
 afterEach(() => {
+  cronMock.callbacks.splice(0);
   managers.splice(0).forEach((manager) => manager.close());
   directories.splice(0).forEach((directory) => rmSync(directory, { force: true, recursive: true }));
 });
@@ -141,5 +154,83 @@ describe('scheduler configuration activation', () => {
     await expect(scheduler.runNow('ats')).rejects.toThrow('Configuration activation failed: INVALID_PERSISTED_CONFIG');
     expect(snapshots).toEqual([]);
     expect(store.state()).toMatchObject({ activeRevisionId: initial.id, pendingRevisionId: pending.id });
+  });
+
+  it('drains an active scheduled cleanup before lifecycle closes the database', async () => {
+    let releaseCleanup: (() => void) | undefined;
+    const cleanupStarted = new Promise<void>((resolve) => {
+      releaseCleanup = resolve;
+    });
+    let resolveCleanup: (() => void) | undefined;
+    const cleanupFinished = new Promise<void>((resolve) => {
+      resolveCleanup = resolve;
+    });
+    const cleanupRepository: IJobRepository = {
+      ...repository,
+      cleanup: async () => {
+        releaseCleanup?.();
+        await cleanupFinished;
+        return 0;
+      },
+    };
+    const store = open();
+    store.bootstrap(configuration('initial'));
+    const scheduler = new Scheduler([], pipeline, notifier, cleanupRepository, { ats: '* * * * *', rss: '* * * * *', cleanup: '* * * * *' }, 90, {
+      configuration: store,
+      createRuntime: () => ({ scrapers: [], pipeline }),
+    });
+    const events: string[] = [];
+    const lifecycle = createServiceLifecycle({
+      configuration: store,
+      database: { isHealthy: () => true, close: () => events.push('database-close') },
+      scheduler,
+      server: { close: (callback) => { events.push('server-close'); callback(); } },
+    });
+
+    scheduler.start();
+    cronMock.callbacks[2]();
+    await cleanupStarted;
+    const shutdown = lifecycle.shutdown();
+    await Promise.resolve();
+    await Promise.resolve();
+    await Promise.resolve();
+    await Promise.resolve();
+
+    expect(events).toEqual([]);
+    resolveCleanup?.();
+    expect(await shutdown).toBe(0);
+    expect(events).toEqual(['server-close', 'database-close']);
+  });
+
+  it('settles a rejected scheduled cleanup before lifecycle closes resources', async () => {
+    let rejectCleanup: ((error: Error) => void) | undefined;
+    let cleanupStarted: (() => void) | undefined;
+    const cleanupRepository: IJobRepository = {
+      ...repository,
+      cleanup: () => new Promise<number>((_resolve, reject) => {
+        cleanupStarted?.();
+        rejectCleanup = reject;
+      }),
+    };
+    const store = open();
+    store.bootstrap(configuration('initial'));
+    const scheduler = new Scheduler([], pipeline, notifier, cleanupRepository, { ats: '* * * * *', rss: '* * * * *', cleanup: '* * * * *' }, 90);
+    const events: string[] = [];
+    const lifecycle = createServiceLifecycle({
+      configuration: store,
+      database: { isHealthy: () => true, close: () => events.push('database-close') },
+      scheduler,
+      server: { close: (callback) => { events.push('server-close'); callback(); } },
+    });
+    const started = new Promise<void>((resolve) => { cleanupStarted = resolve; });
+
+    scheduler.start();
+    cronMock.callbacks[2]();
+    await started;
+    const shutdown = lifecycle.shutdown();
+    rejectCleanup!(new Error('cleanup failed'));
+
+    await expect(shutdown).resolves.toBe(0);
+    expect(events).toEqual(['server-close', 'database-close']);
   });
 });

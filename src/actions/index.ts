@@ -2,6 +2,9 @@ import type { RuntimeConfiguration } from '../config/runtime';
 import { ConfigService } from '../admin/service';
 import type { ConfigRepository, ConfigurationResult } from '../storage/config-repository';
 
+// Reserved for Astro's file-based actions discovery; guarded form mutations stay in the HTTP host.
+export const server = {};
+
 export class AdminActions {
   private readonly service: ConfigService;
   constructor(private readonly configuration: ConfigRepository) { this.service = new ConfigService(configuration); }

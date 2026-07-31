@@ -15,7 +15,7 @@ export interface AuthSession { token: string; csrf: string; expiresAt: number; }
 
 export class AdminAuth {
   private readonly fingerprint: string;
-  constructor(private readonly database: DatabaseManager, private readonly credential: string, private readonly clock: AuthClock = { now: () => Date.now() }) { this.fingerprint = hash(credential); }
+  constructor(private readonly database: DatabaseManager, private readonly credential: string, private readonly clock: AuthClock = { now: () => Date.now() }) { if (!this.validCredential()) throw new Error('ADMIN_PASSWORD_HASH_FILE must contain a valid scrypt credential hash'); this.fingerprint = hash(credential); }
   login(password: string, client: string): AuthSession | typeof AUTH.UNAUTHORIZED | typeof AUTH.THROTTLED {
     const db = this.database.getDatabase(); const now = this.clock.now(); const key = hash(client);
     const attempt = db.prepare('SELECT window_started_at, failures, blocked_until FROM login_attempts WHERE key_hash = ?').get(key) as AttemptRow | undefined;
@@ -40,7 +40,8 @@ export class AdminAuth {
   }
   csrf(session: SessionRow, proof: string | undefined): boolean { if (!proof) return false; return timingSafeEqual(Buffer.from(session.csrf_hash), Buffer.from(hash(proof))); }
   logout(token: string): void { this.database.getDatabase().prepare('UPDATE admin_sessions SET revoked_at = ? WHERE token_hash = ?').run(this.clock.now(), hash(token)); }
-  private matches(password: string): boolean { try { const parts = this.credential.split('$'); if (parts.length !== 6 || parts[0] !== 'scrypt') return false; const [, cost, blockSize, parallelization, salt, digest] = parts as [string, string, string, string, string, string]; const candidate = scryptSync(password, Buffer.from(salt, 'base64'), Buffer.from(digest, 'base64').length, { N: Number(cost), r: Number(blockSize), p: Number(parallelization), maxmem: 32 * 1024 * 1024 }); return timingSafeEqual(candidate, Buffer.from(digest, 'base64')); } catch { return false; } }
+  private validCredential(): boolean { const [algorithm, cost, blockSize, parallelization, salt, digest] = this.credential.split('$'); const N = Number(cost); const r = Number(blockSize); const p = Number(parallelization); return algorithm === 'scrypt' && Number.isSafeInteger(N) && N > 1 && (N & (N - 1)) === 0 && Number.isSafeInteger(r) && r > 0 && Number.isSafeInteger(p) && p > 0 && Buffer.from(salt ?? '', 'base64').length > 0 && Buffer.from(digest ?? '', 'base64').length > 0; }
+  private matches(password: string): boolean { try { if (!this.validCredential()) return false; const [, cost, blockSize, parallelization, salt, digest] = this.credential.split('$') as [string, string, string, string, string, string]; const candidate = scryptSync(password, Buffer.from(salt, 'base64'), Buffer.from(digest, 'base64').length, { N: Number(cost), r: Number(blockSize), p: Number(parallelization), maxmem: 32 * 1024 * 1024 }); return timingSafeEqual(candidate, Buffer.from(digest, 'base64')); } catch { return false; } }
 }
 
 export { AUTH };

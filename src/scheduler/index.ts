@@ -48,6 +48,7 @@ function deepFreeze<T>(value: T): T {
  */
 export class Scheduler {
   private running = new Set<string>();
+  private cycles = new Set<Promise<void>>();
   private tasks: cron.ScheduledTask[] = [];
 
   constructor(
@@ -67,11 +68,11 @@ export class Scheduler {
     console.log('Starting scheduler...');
 
     // ATS feeds (every 6 hours)
-    const atsTask = cron.schedule(this.config.ats, () => this.runCycle('ats'));
+    const atsTask = cron.schedule(this.config.ats, () => this.trackCycle('ats'));
     this.tasks.push(atsTask);
 
     // RSS feeds (daily)
-    const rssTask = cron.schedule(this.config.rss, () => this.runCycle('rss'));
+    const rssTask = cron.schedule(this.config.rss, () => this.trackCycle('rss'));
     this.tasks.push(rssTask);
 
     // Cleanup (weekly)
@@ -93,6 +94,10 @@ export class Scheduler {
     }
     this.tasks = [];
     console.log('Scheduler stopped');
+  }
+
+  async drain(): Promise<void> {
+    await Promise.all(this.cycles);
   }
 
   /**
@@ -157,7 +162,17 @@ export class Scheduler {
    * Run a cycle immediately (for testing)
    */
   async runNow(type: 'ats' | 'rss'): Promise<void> {
-    await this.runCycle(type);
+    await this.trackCycle(type);
+  }
+
+  private async trackCycle(type: 'ats' | 'rss'): Promise<void> {
+    const cycle = this.runCycle(type);
+    this.cycles.add(cycle);
+    try {
+      await cycle;
+    } finally {
+      this.cycles.delete(cycle);
+    }
   }
 
   private admitRuntime(): CycleRuntime {

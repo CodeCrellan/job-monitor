@@ -13,7 +13,7 @@ const CONTENT = { JSON: { 'content-type': 'application/json; charset=utf-8' }, H
 const PRIVATE_HOST = '127.0.0.1';
 export interface SsrLocals { page: AdminPage; }
 export interface AdminSsrHandler { (request: IncomingMessage, response: ServerResponse, next: () => void, locals: SsrLocals): void; }
-export interface ServerDependencies { configuration: ConfigRepository; database: DatabaseManager; credentialHash?: string; allowedOrigin?: string; clock?: AuthClock; ssrHandler?: AdminSsrHandler; }
+export interface ServerDependencies { configuration: ConfigRepository; database: DatabaseManager; credentialHash?: string; allowedOrigin?: string; clock?: AuthClock; ssrHandler?: AdminSsrHandler; readiness?: () => boolean; }
 interface SaveRequest { expectedHeadRevisionId: number; payload: RuntimeConfiguration; }
 interface RestoreRequest { expectedHeadRevisionId: number; }
 const record = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -38,6 +38,7 @@ export function createAdminServer(dependencies: ServerDependencies): Server {
       const rawPath = (request.url ?? '/').split('?', 1)[0]; if (isTraversal(rawPath)) { send(response, 404, { error: 'not found' }); return; }
       const path = new URL(request.url ?? '/', 'http://localhost').pathname; const method = request.method ?? 'GET';
       if (path === '/health/live' && method === 'GET') { send(response, 200, { status: 'ok', bindDefault: PRIVATE_HOST }); return; }
+      if (path === '/health/ready' && method === 'GET') { send(response, dependencies.readiness?.() ? 200 : 503, { status: dependencies.readiness?.() ? 'ready' : 'unready' }); return; }
       if (path === '/admin/login' && method === 'GET' && html(request)) { view(request, response, 200, page(PAGE.LOGIN)); return; }
       if (path === '/admin/login' && method === 'POST') {
         try { const value = await input(request); const password = value instanceof URLSearchParams ? value.get('password') ?? '' : record(value) && typeof value.password === 'string' ? value.password : ''; const attempt = auth.login(password, request.socket.remoteAddress ?? 'unknown');

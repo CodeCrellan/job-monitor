@@ -9,6 +9,8 @@ import type { Pipeline } from '../pipeline';
 import type { INotificationService } from '../notifications/types';
 import type { IJobRepository } from '../storage/types';
 import { getScrapersByType } from '../scrapers';
+import type { RuntimeConfiguration } from '../config/runtime';
+import type { ConfigRepository, ConfigurationResult } from '../storage/config-repository';
 
 /**
  * Scheduler configuration
@@ -19,11 +21,34 @@ export interface SchedulerConfig {
   cleanup: string;
 }
 
+export interface CycleRuntime {
+  scrapers: ISourceFetcher[];
+  pipeline: Pipeline;
+}
+
+interface SchedulerDependencies {
+  configuration: Pick<ConfigRepository, 'activatePending' | 'status'>;
+  createRuntime: (configuration: Readonly<RuntimeConfiguration>) => CycleRuntime;
+}
+
+function immutableSnapshot(configuration: RuntimeConfiguration): Readonly<RuntimeConfiguration> {
+  return deepFreeze(JSON.parse(JSON.stringify(configuration)) as RuntimeConfiguration);
+}
+
+function deepFreeze<T>(value: T): T {
+  if (typeof value === 'object' && value !== null) {
+    Object.freeze(value);
+    Object.values(value).forEach((entry) => deepFreeze(entry));
+  }
+  return value;
+}
+
 /**
  * Main scheduler that orchestrates scraping cycles
  */
 export class Scheduler {
   private running = new Set<string>();
+  private cycles = new Set<Promise<void>>();
   private tasks: cron.ScheduledTask[] = [];
 
   constructor(
@@ -32,7 +57,8 @@ export class Scheduler {
     private notifier: INotificationService,
     private repository: IJobRepository,
     private config: SchedulerConfig,
-    private retentionDays: number
+    private retentionDays: number,
+    private dependencies?: SchedulerDependencies
   ) {}
 
   /**
@@ -42,15 +68,15 @@ export class Scheduler {
     console.log('Starting scheduler...');
 
     // ATS feeds (every 6 hours)
-    const atsTask = cron.schedule(this.config.ats, () => this.runCycle('ats'));
+    const atsTask = cron.schedule(this.config.ats, () => this.trackCycle('ats'));
     this.tasks.push(atsTask);
 
     // RSS feeds (daily)
-    const rssTask = cron.schedule(this.config.rss, () => this.runCycle('rss'));
+    const rssTask = cron.schedule(this.config.rss, () => this.trackCycle('rss'));
     this.tasks.push(rssTask);
 
     // Cleanup (weekly)
-    const cleanupTask = cron.schedule(this.config.cleanup, () => this.cleanup());
+    const cleanupTask = cron.schedule(this.config.cleanup, () => this.trackCleanup());
     this.tasks.push(cleanupTask);
 
     console.log('Scheduler started');
@@ -70,6 +96,10 @@ export class Scheduler {
     console.log('Scheduler stopped');
   }
 
+  async drain(): Promise<void> {
+    await Promise.all(this.cycles);
+  }
+
   /**
    * Run a scraping cycle
    */
@@ -81,11 +111,12 @@ export class Scheduler {
       return;
     }
 
+    const runtime = this.admitRuntime();
     this.running.add(key);
     console.log(`[${type}] Starting cycle at ${new Date().toISOString()}`);
 
     try {
-      const subset = getScrapersByType(this.scrapers, type);
+      const subset = getScrapersByType(runtime.scrapers, type);
       let totalNew = 0;
 
       // Send batch separator header
@@ -99,7 +130,7 @@ export class Scheduler {
           const rawJobs = await scraper.fetch();
           console.log(`[${type}] ${scraper.name}: fetched ${rawJobs.length} jobs`);
 
-          const newJobs = await this.pipeline.process(rawJobs);
+          const newJobs = await runtime.pipeline.process(rawJobs);
           console.log(`[${type}] ${scraper.name}: ${newJobs.length} new jobs`);
 
           for (const job of newJobs) {
@@ -131,7 +162,41 @@ export class Scheduler {
    * Run a cycle immediately (for testing)
    */
   async runNow(type: 'ats' | 'rss'): Promise<void> {
-    await this.runCycle(type);
+    await this.trackCycle(type);
+  }
+
+  private async trackCycle(type: 'ats' | 'rss'): Promise<void> {
+    await this.track(this.runCycle(type));
+  }
+
+  private async trackCleanup(): Promise<void> {
+    const cleanup = this.cleanup().then(
+      () => undefined,
+      (error: unknown) => console.error('Cleanup failed:', error)
+    );
+    await this.track(cleanup);
+  }
+
+  private async track(work: Promise<void>): Promise<void> {
+    this.cycles.add(work);
+    try {
+      await work;
+    } finally {
+      this.cycles.delete(work);
+    }
+  }
+
+  private admitRuntime(): CycleRuntime {
+    if (!this.dependencies) return { scrapers: this.scrapers, pipeline: this.pipeline };
+    const result = this.running.size === 0
+      ? this.dependencies.configuration.activatePending()
+      : this.dependencies.configuration.status();
+    return this.runtimeFrom(result);
+  }
+
+  private runtimeFrom(result: ConfigurationResult): CycleRuntime {
+    if (!result.ok || !result.revision) throw new Error(`Configuration activation failed: ${result.code}`);
+    return this.dependencies!.createRuntime(immutableSnapshot(result.revision.payload));
   }
 }
 

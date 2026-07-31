@@ -1,0 +1,9 @@
+.git
+.atl
+.astro
+.codegraph
+dist
+node_modules
+.env
+data
+coverage

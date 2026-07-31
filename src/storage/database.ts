@@ -5,6 +5,7 @@
 import Database from 'better-sqlite3';
 import { mkdirSync, existsSync } from 'fs';
 import { dirname } from 'path';
+import { backupBeforeMigration, runMigrations } from './migrations';
 
 /**
  * Database schema initialization SQL
@@ -66,6 +67,8 @@ export class DatabaseManager {
 
     // Open database
     this.db = new Database(dbPath);
+
+    backupBeforeMigration(this.db, dbPath);
     
     // Enable WAL mode for better performance
     this.db.pragma('journal_mode = WAL');
@@ -75,6 +78,7 @@ export class DatabaseManager {
     
     // Initialize schema
     this.initializeSchema();
+    runMigrations(this.db);
   }
 
   /**

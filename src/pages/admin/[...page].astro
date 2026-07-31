@@ -1,0 +1,6 @@
+---
+import AdminPage from '../../components/admin/AdminPage.astro';
+import { blankValues, PAGE } from '../../admin/pages';
+const page = Astro.locals.page ?? { kind: PAGE.LOGIN, csrf: '', headRevisionId: null, values: blankValues(), revisions: [] };
+---
+<AdminPage page={page} />

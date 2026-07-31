@@ -1,0 +1,7 @@
+---
+import { renderAdminPage, type AdminPage } from '../../admin/pages';
+
+interface Props { page: AdminPage; }
+const { page } = Astro.props;
+---
+<Fragment set:html={renderAdminPage(page)} />

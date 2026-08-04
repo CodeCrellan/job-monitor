@@ -11,4 +11,4 @@ if tmux has-session -t "$SESSION" 2>/dev/null; then
 fi
 
 cd "$SCRIPT_DIR" || exit 1
-tmux new-session -d -s "$SESSION" 'npm start'
+tmux new-session -d -s "$SESSION" 'pnpm start'

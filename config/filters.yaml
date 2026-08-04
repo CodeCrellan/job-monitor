@@ -17,7 +17,7 @@ required:
   - bsp
   - hardware abstraction
 
-match_all:
+matchAll:
   - [CAN, UDS, CAN bus, CAN FD]
 #   - [diagnostic, ISO 14229]
 

@@ -17,6 +17,7 @@ const projectRoot = resolve(__dirname, '../..');
 const packageJsonPath = resolve(projectRoot, 'package.json');
 const packageLockPath = resolve(projectRoot, 'package-lock.json');
 const pnpmLockPath = resolve(projectRoot, 'pnpm-lock.yaml');
+const startScriptPath = resolve(projectRoot, 'start.sh');
 
 function readPackageManifest(): PackageManifest {
   return JSON.parse(readFileSync(packageJsonPath, 'utf8')) as PackageManifest;
@@ -45,6 +46,13 @@ function commandErrorOutput(error: unknown): string {
 }
 
 describe('package manager baseline', () => {
+  it('starts the detached session with pnpm', () => {
+    const startScript = readFileSync(startScriptPath, 'utf8');
+
+    expect(startScript).toContain("tmux new-session -d -s \"$SESSION\" 'pnpm start'");
+    expect(startScript).not.toMatch(/\bnpm start\b/);
+  });
+
   it('pins pnpm and permits only the required native build', () => {
     const packageManifest = readPackageManifest();
 

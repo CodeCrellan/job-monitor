@@ -2,7 +2,8 @@ import { afterEach, describe, expect, it } from 'vitest';
 import Database from 'better-sqlite3';
 import { existsSync, mkdtempSync, rmSync } from 'fs';
 import { tmpdir } from 'os';
-import { join } from 'path';
+import { join, resolve } from 'path';
+import { loadBootstrapConfiguration } from '../src/config/runtime';
 import { DatabaseManager } from '../src/storage/database';
 import { ConfigRepository } from '../src/storage/config-repository';
 import type { RuntimeConfiguration } from '../src/config/runtime';
@@ -22,6 +23,12 @@ const open = (): [DatabaseManager, ConfigRepository, string] => {
 afterEach(() => dirs.splice(0).forEach((dir) => rmSync(dir, { force: true, recursive: true })));
 
 describe('configuration revisions', () => {
+  it('loads the checked-in matchAll bootstrap filter groups', () => {
+    const configuration = loadBootstrapConfiguration(resolve(__dirname, '..', 'config'));
+
+    expect(configuration.filters.matchAll).toEqual([['CAN', 'UDS', 'CAN bus', 'CAN FD']]);
+  });
+
   it('bootstraps YAML once and later gives persisted history precedence', () => {
     const [manager, repository, dir] = open();
     const bootstrap = repository.bootstrap(sample());

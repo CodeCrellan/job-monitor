@@ -1,0 +1,8 @@
+---
+import type { AdminPage } from '../../../admin/pages';
+import Configuration from './Configuration.astro';
+
+interface Props { page: AdminPage; }
+const { page } = Astro.props;
+---
+<Configuration page={page} state="conflict" />

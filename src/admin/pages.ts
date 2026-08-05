@@ -1,10 +1,24 @@
 import type { RuntimeConfiguration } from '../config/runtime';
 import type { ConfigRevision } from '../storage/config-repository';
 
-const PAGE = { LOGIN: 'login', CONFIGURATION: 'configuration', HISTORY: 'history' } as const;
+const PAGE = { LOGIN: 'login', CONFIGURATION: 'configuration', CONFLICT: 'conflict', HISTORY: 'history' } as const;
 type AdminPageKind = (typeof PAGE)[keyof typeof PAGE];
+const FIELD_CATEGORY = { EDITABLE: 'editable', READ_ONLY: 'read-only', FORBIDDEN: 'forbidden' } as const;
+type FieldCategory = (typeof FIELD_CATEGORY)[keyof typeof FIELD_CATEGORY];
+interface FieldDescriptor { key: string; category: FieldCategory; label: string; }
+const FIELD_DESCRIPTORS = [
+  { key: 'greenhouse', category: FIELD_CATEGORY.EDITABLE, label: 'Greenhouse company IDs' }, { key: 'lever', category: FIELD_CATEGORY.EDITABLE, label: 'Lever company IDs' }, { key: 'ashby', category: FIELD_CATEGORY.EDITABLE, label: 'Ashby company IDs' },
+  { key: 'required', category: FIELD_CATEGORY.EDITABLE, label: 'Required filters' }, { key: 'bonus', category: FIELD_CATEGORY.EDITABLE, label: 'Bonus filters' }, { key: 'excluded', category: FIELD_CATEGORY.EDITABLE, label: 'Excluded filters' },
+  { key: 'matchAll', category: FIELD_CATEGORY.READ_ONLY, label: 'Match all' }, { key: 'experience', category: FIELD_CATEGORY.READ_ONLY, label: 'Experience' }, { key: 'location', category: FIELD_CATEGORY.READ_ONLY, label: 'Location' },
+  { key: 'revisionId', category: FIELD_CATEGORY.READ_ONLY, label: 'Revision' }, { key: 'operation', category: FIELD_CATEGORY.READ_ONLY, label: 'Operation' }, { key: 'actor', category: FIELD_CATEGORY.READ_ONLY, label: 'Actor' }, { key: 'timestamp', category: FIELD_CATEGORY.READ_ONLY, label: 'Updated' },
+  { key: 'TELEGRAM_BOT_TOKEN', category: FIELD_CATEGORY.FORBIDDEN, label: 'Not rendered' }, { key: 'TELEGRAM_CHAT_ID', category: FIELD_CATEGORY.FORBIDDEN, label: 'Not rendered' }, { key: 'ADMIN_PASSWORD_HASH_FILE', category: FIELD_CATEGORY.FORBIDDEN, label: 'Not rendered' },
+  { key: 'admin_session', category: FIELD_CATEGORY.FORBIDDEN, label: 'Not rendered' }, { key: 'admin_csrf', category: FIELD_CATEGORY.FORBIDDEN, label: 'Not rendered' }, { key: 'csrf', category: FIELD_CATEGORY.FORBIDDEN, label: 'Not rendered' },
+  { key: 'DB_PATH', category: FIELD_CATEGORY.FORBIDDEN, label: 'Not rendered' }, { key: 'schedule', category: FIELD_CATEGORY.FORBIDDEN, label: 'Not rendered' }, { key: 'retentionDays', category: FIELD_CATEGORY.FORBIDDEN, label: 'Not rendered' },
+  { key: 'requestId', category: FIELD_CATEGORY.FORBIDDEN, label: 'Not rendered' }, { key: 'expectedHeadRevisionId', category: FIELD_CATEGORY.FORBIDDEN, label: 'Not rendered' }, { key: 'confirm', category: FIELD_CATEGORY.FORBIDDEN, label: 'Not rendered' },
+] as const satisfies readonly FieldDescriptor[];
 export interface AdminPageValues { greenhouse: string; lever: string; ashby: string; required: string; bonus: string; excluded: string; }
-export interface AdminPage { kind: AdminPageKind; csrf: string; headRevisionId: number | null; values: AdminPageValues; revisions: ConfigRevision[]; message?: string; errors?: string[]; }
+export interface AdminPageContext { matchAll: string; experience: string; location: string; revisionId: string; operation: string; actor: string; timestamp: string; }
+export interface AdminPage { kind: AdminPageKind; csrf: string; headRevisionId: number | null; values: AdminPageValues; context: AdminPageContext; revisions: ConfigRevision[]; message?: string; errors?: string[]; }
 
 const escape = (value: string): string => value.replace(/[&<>"']/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character] ?? character);
 const company = (value: { name: string; token: string }[]): string => value.map((item) => `${item.name}:${item.token}`).join('\n');
@@ -12,6 +26,7 @@ const field = (name: keyof AdminPageValues, value: string, label: string): strin
 
 export function pageValues(configuration: RuntimeConfiguration): AdminPageValues { return { greenhouse: company(configuration.companies.greenhouse), lever: company(configuration.companies.lever), ashby: company(configuration.companies.ashby), required: configuration.filters.required.join(', '), bonus: configuration.filters.bonus.join(', '), excluded: configuration.filters.excluded.join(', ') }; }
 export function blankValues(): AdminPageValues { return { greenhouse: '', lever: '', ashby: '', required: '', bonus: '', excluded: '' }; }
+export function pageContext(revision?: ConfigRevision): AdminPageContext { const filters = revision?.payload.filters; return { matchAll: Array.isArray(filters?.matchAll) ? filters.matchAll.map((group) => group.join(' + ')).join(', ') || 'None' : 'None', experience: filters?.experience ? `Maximum ${filters.experience.maxYears} years` : 'Disabled', location: filters?.location ? `${filters.location.userCountry}; remote ${filters.location.allowRemote ? 'allowed' : 'not allowed'}` : 'Disabled', revisionId: revision ? String(revision.id) : 'Unavailable', operation: revision?.operation ?? 'Unavailable', actor: revision?.actor ?? 'Unavailable', timestamp: revision?.createdAt ?? 'Unavailable' }; }
 export function formConfiguration(values: AdminPageValues, current: RuntimeConfiguration): RuntimeConfiguration {
   const companies = (value: string): { name: string; token: string }[] => value.split('\n').filter(Boolean).map((line) => { const [name, token] = line.split(':', 2); return { name: name?.trim() ?? '', token: token?.trim() ?? '' }; });
   const filters = (value: string): string[] => value.split(',').map((item) => item.trim()).filter(Boolean);
@@ -26,3 +41,4 @@ export function renderAdminPage(page: AdminPage): string {
 }
 
 export { PAGE };
+export { FIELD_CATEGORY, FIELD_DESCRIPTORS };

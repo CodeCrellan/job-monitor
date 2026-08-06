@@ -1,0 +1,26 @@
+---
+import { FIELD_CATEGORY, FIELD_DESCRIPTORS, type AdminPage } from '../../../admin/pages';
+
+interface Props { page: AdminPage; state?: 'configuration' | 'conflict'; }
+const { page, state = 'configuration' } = Astro.props;
+const editable = FIELD_DESCRIPTORS.filter(({ category }) => category === FIELD_CATEGORY.EDITABLE);
+const readOnly = FIELD_DESCRIPTORS.filter(({ category }) => category === FIELD_CATEGORY.READ_ONLY);
+---
+<main class="admin-shell" data-page-state={state}>
+  <section class="admin-panel" aria-labelledby="configuration-title">
+    <nav aria-label="Configuration navigation"><a href="/admin/history">View revision history</a></nav>
+    <h1 id="configuration-title">{state === 'conflict' ? 'Configuration conflict' : 'Configuration'}</h1>
+    {page.message && <p role={state === 'conflict' ? 'alert' : 'status'}>Status: {page.message}</p>}
+    {page.errors?.length && <div role="alert"><strong>Correct the highlighted fields</strong><ul>{page.errors.map((error) => <li>{error}</li>)}</ul></div>}
+    <p id="configuration-help">One company identifier per line as name:identifier. Comma-separate monitoring filters.</p>
+    <form method="post" action="/admin">
+      <input type="hidden" name="csrf" value={page.csrf} />
+      <input type="hidden" name="expectedHeadRevisionId" value={page.headRevisionId ?? ''} />
+      {editable.map((descriptor) => <label for={descriptor.key}>{descriptor.label}<textarea id={descriptor.key} name={descriptor.key} rows="3" aria-describedby="configuration-help">{page.values[descriptor.key as keyof AdminPage['values']]}</textarea></label>)}
+      <button type="submit">Save configuration</button>
+      <a class="button" href="/admin">Review latest</a>
+      {state === 'conflict' && <button type="submit">Retry save</button>}
+    </form>
+    <section aria-labelledby="server-context-title"><h2 id="server-context-title">Server-owned context</h2><dl>{readOnly.map((descriptor) => <><dt>{descriptor.label}</dt><dd>{page.context[descriptor.key as keyof AdminPage['context']]}</dd></>)}</dl></section>
+  </section>
+</main>

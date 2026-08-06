@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1",
+  "schemaVersion": "1.2",
   "baselineVersion": "1.0.0-draft",
   "approvalStatus": "scoped-baseline-taxonomy-and-visual-direction-approved",
   "source": {
@@ -84,14 +84,14 @@
   "visualEnvironment": {
     "canvas": { "width": 1440, "height": 3796 },
     "recoveredArtboardViewport": { "width": 1280, "height": 800 },
-    "responsiveViewports": "unresolved",
-    "canonicalHeight": "unresolved",
-    "font": { "family": "IBM Plex Sans", "woff2Path": null, "woff2Sha256": null, "license": "unresolved" },
-    "browserRunnerImage": "unresolved",
-    "screenshotTolerance": "unresolved"
+    "approvedViewports": [{ "name": "desktop", "width": 1280, "height": 800 }, { "name": "tablet", "width": 768, "height": 1024 }, { "name": "mobile", "width": 390, "height": 844 }],
+    "font": { "family": "IBM Plex Sans", "woff2Path": "public/fonts/IBMPlexSans-Variable.woff2", "woff2Sha256": "18d275659b887e786cbea99db12c0ecb137699fd6ce848f5bff0c21f6257d8ea", "license": "SIL Open Font License 1.1", "licensePath": "public/fonts/OFL-1.1.txt", "upstream": "https://github.com/IBM/plex/releases/tag/v6.4.1", "packageIntegrity": "sha512-fnsipQywHt3zWvsnlyYKMikcVI7E2fEwpiPnIHFqlbByXVfQfANAAeJk1IV4mNnxhppUIDlhU0TzwYwL++Rn2g==" },
+    "browserRunnerImage": "mcr.microsoft.com/playwright:v1.61.1-noble@sha256:cf0daee9b994042e011bc29f20cdff1a9f682a039b43fcd738f7d8a9d3bcd9d6",
+    "screenshotTolerance": { "maxDiffPixels": 0, "animations": "disabled", "caret": "hide", "scale": "css" },
+    "runtimeSnapshotTraceability": "tests/e2e/admin/admin.spec.ts captures login/configuration/stale-conflict/history-restore as login.png/configuration.png/stale-conflict.png/history-restore.png for each approved project; desktop is compared compositionally to the Unit 1 SVG baseline, not asserted pixel-identical to HTML."
   },
   "accessibility": {
-    "status": "reference-cues-only; acceptance-pending",
+    "status": "WCAG 2.2 A/AA automated rules plus manual browser checks; this does not claim full WCAG AAA conformance",
     "referenceCues": ["2px visible focus rings", "44px action controls", "non-color-only status labels", "explicit state and action copy"],
     "target": { "wcag": "2.2 A/AA automated rules plus manual checks", "contrast": "normal text at least 7:1; large text at least 4.5:1" }
   },

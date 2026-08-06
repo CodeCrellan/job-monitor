@@ -33,15 +33,16 @@ function run(root: string) {
 afterEach(() => directories.splice(0).forEach((directory) => rmSync(directory, { force: true, recursive: true })));
 
 describe('admin UI baseline exporter', () => {
-  it('records scoped baseline approval while preserving unresolved final gates', () => {
+  it('records approved deterministic browser evidence gates', () => {
     const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
 
     expect(manifest.approvalStatus).toBe('scoped-baseline-taxonomy-and-visual-direction-approved');
     expect(manifest.safeFieldTaxonomy.status).toBe('approved-for-unit-1-baseline-only');
-    expect(manifest.visualEnvironment.responsiveViewports).toBe('unresolved');
-    expect(manifest.visualEnvironment.canonicalHeight).toBe('unresolved');
-    expect(manifest.visualEnvironment.screenshotTolerance).toBe('unresolved');
-    expect(manifest.accessibility.status).toBe('reference-cues-only; acceptance-pending');
+    expect(manifest.visualEnvironment.approvedViewports).toEqual([{ name: 'desktop', width: 1280, height: 800 }, { name: 'tablet', width: 768, height: 1024 }, { name: 'mobile', width: 390, height: 844 }]);
+    expect(manifest.visualEnvironment.font.woff2Sha256).toBe('18d275659b887e786cbea99db12c0ecb137699fd6ce848f5bff0c21f6257d8ea');
+    expect(manifest.visualEnvironment.browserRunnerImage).toBe('mcr.microsoft.com/playwright:v1.61.1-noble@sha256:cf0daee9b994042e011bc29f20cdff1a9f682a039b43fcd738f7d8a9d3bcd9d6');
+    expect(manifest.visualEnvironment.screenshotTolerance.maxDiffPixels).toBe(0);
+    expect(manifest.accessibility.status).toContain('does not claim full WCAG AAA');
   });
 
   it('generates the four approved SVGs with their manifest checksums', () => {

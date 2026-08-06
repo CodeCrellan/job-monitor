@@ -30,3 +30,6 @@ coverage/
 # Temp
 tmp/
 temp/
+
+# Ephemeral Playwright traces, diffs, and reports
+artifacts/playwright/

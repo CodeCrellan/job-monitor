@@ -1,4 +1,5 @@
-:root { color: #c5c9c5; background: #0d0c0c; font: 16px system-ui; }
+@font-face { font-family: "IBM Plex Sans"; src: url("/fonts/IBMPlexSans-Variable.woff2") format("woff2"); font-display: block; }
+:root { color: #c5c9c5; background: #0d0c0c; font: 16px "IBM Plex Sans", sans-serif; }
 body { margin: 0; }
 .admin-shell { padding: 2rem; }
 .admin-panel { max-width: 48rem; margin: auto; padding: 2rem; background: #12120f; }
@@ -6,6 +7,7 @@ label, textarea, input, button, .button { box-sizing: border-box; display: block
 textarea, input, button, .button { min-height: 2.75rem; color: inherit; background: #1d1c19; border: 1px solid #a6a69c; padding: .625rem; }
 button, .button { font: inherit; font-weight: 700; text-align: center; }
 a { color: #c5c9c5; }
+nav a { align-items: center; display: inline-flex; min-height: 2.75rem; }
 button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid #c5c9c5; outline-offset: 2px; }
 [role="status"], [role="alert"] { border-left: 3px solid #a6a69c; padding: .5rem; }
 [role="alert"] { border-color: #c4746e; }

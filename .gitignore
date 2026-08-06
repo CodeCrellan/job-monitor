@@ -3,6 +3,7 @@ node_modules/
 
 # Build output
 dist/
+.astro/
 
 # Environment variables
 .env
@@ -30,3 +31,6 @@ coverage/
 # Temp
 tmp/
 temp/
+
+# Ephemeral Playwright traces, diffs, and reports
+artifacts/playwright/

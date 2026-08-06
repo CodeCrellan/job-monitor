@@ -1,7 +1,25 @@
 ---
-import { renderAdminPage, type AdminPage } from '../../admin/pages';
+import '../../styles/admin.css';
+import type { AdminPage as AdminPageModel } from '../../admin/pages';
+import Login from './views/Login.astro';
+import Configuration from './views/Configuration.astro';
+import Conflict from './views/Conflict.astro';
+import History from './views/History.astro';
 
-interface Props { page: AdminPage; }
+interface Props { page: AdminPageModel; }
 const { page } = Astro.props;
 ---
-<Fragment set:html={renderAdminPage(page)} />
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Job monitor admin</title>
+  </head>
+  <body>
+    {page.kind === 'login' && <Login page={page} />}
+    {page.kind === 'configuration' && <Configuration page={page} />}
+    {page.kind === 'conflict' && <Conflict page={page} />}
+    {page.kind === 'history' && <History page={page} />}
+  </body>
+</html>

@@ -1,0 +1,17 @@
+---
+import type { AdminPage } from '../../../admin/pages';
+
+interface Props { page: AdminPage; }
+const { page } = Astro.props;
+---
+<main class="admin-shell" data-page-state="login">
+  <section class="admin-panel" aria-labelledby="admin-title">
+    <h1 id="admin-title">Administrator login</h1>
+    {page.message && <p role="status">Status: {page.message}</p>}
+    <form method="post" action="/admin/login">
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required />
+      <button type="submit">Sign in</button>
+    </form>
+  </section>
+</main>

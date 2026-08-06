@@ -1,0 +1,15 @@
+---
+import type { AdminPage } from '../../../admin/pages';
+
+interface Props { page: AdminPage; }
+const { page } = Astro.props;
+---
+<main class="admin-shell" data-page-state="history">
+  <section class="admin-panel" aria-labelledby="history-title">
+    <nav aria-label="Configuration navigation"><a href="/admin">Configuration</a></nav>
+    <h1 id="history-title">Revision history</h1>
+    {page.message && <p role="status">Status: {page.message}</p>}
+    <p>Each restore creates a new revision.</p>
+    <ol>{page.revisions.map((revision) => <li><strong>Revision {revision.id}</strong> · {revision.operation} · {revision.actor} · {revision.createdAt}<form method="post" action={`/admin/history/${revision.id}`}><input type="hidden" name="csrf" value={page.csrf} /><input type="hidden" name="expectedHeadRevisionId" value={page.headRevisionId ?? ''} /><label><input name="confirm" value="restore" type="checkbox" required /> I understand this creates a new revision</label><button type="submit">Restore revision {revision.id}</button></form></li>)}</ol>
+  </section>
+</main>

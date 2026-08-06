@@ -1,0 +1,103 @@
+{
+  "schemaVersion": "1.2",
+  "baselineVersion": "1.0.0-draft",
+  "approvalStatus": "scoped-baseline-taxonomy-and-visual-direction-approved",
+  "source": {
+    "format": "OpenPencil JSON",
+    "openPencilVersion": "0.8.0",
+    "path": "admin-ui.op",
+    "sha256": "0c6e4b85b967f2db23ab9c6f51a4389077425918256e01d5535267bdc0c524e1",
+    "provenance": "Recovered from the Git object database and verified against the historical authoritative source checksum."
+  },
+  "exporter": {
+    "kind": "derived-op-v1",
+    "officialOpenPencilExport": false,
+    "script": "export-derived.mjs",
+    "scriptSha256": "e046165ecbc47b6bb2fc1f3b47c092f899804197108a401fd2be0bc41d1e64d1",
+    "behavior": "The deterministic exporter validates source, generated, and existing export checksums before writing any missing evidence. Unknown OpenPencil content aborts export."
+  },
+  "artboards": [
+    {
+      "state": "login",
+      "id": "n4",
+      "name": "01 Login - password error throttled focus",
+      "viewport": { "width": 1280, "height": 800 },
+      "nodeCount": 18,
+      "file": "login.svg",
+      "sha256": "4cf611f3e5d3fb420a46831f83a7141c55c4391ff5018cf4630648d9ac39d95b"
+    },
+    {
+      "state": "configuration",
+      "id": "n18",
+      "name": "02 Configuration editor - validation",
+      "viewport": { "width": 1280, "height": 800 },
+      "nodeCount": 41,
+      "file": "configuration.svg",
+      "sha256": "b3e31926d6d912d7b4d3e5743a175dca572faa8fe7520181d3692cf17cf4ec68"
+    },
+    {
+      "state": "stale-conflict",
+      "id": "n50",
+      "name": "03 Optimistic conflict - stale revision",
+      "viewport": { "width": 1280, "height": 800 },
+      "nodeCount": 31,
+      "file": "stale-conflict.svg",
+      "sha256": "70dd3800bb44728abe68f3376395d5bb39c7008a984f60cc6d0588080564847d"
+    },
+    {
+      "state": "history-restore",
+      "id": "n74",
+      "name": "04 Immutable revision history and restore",
+      "viewport": { "width": 1280, "height": 800 },
+      "nodeCount": 38,
+      "file": "history-restore.svg",
+      "sha256": "bc14c3a095f4500ad991d9fb17632d8e8713dd9042ac01df45d96b45e903b08f"
+    }
+  ],
+  "safeFieldTaxonomy": {
+    "status": "approved-for-unit-1-baseline-only",
+    "editableConfiguration": ["companyName", "atsIdentifier", "requiredFilters", "bonusFilters", "excludedFilters"],
+    "readOnlyContext": ["matchAll", "experience", "location", "revisionId", "operation", "actor", "timestamp"],
+    "forbidden": ["telegramCredentials", "telegramChatId", "adminCredential", "adminCredentialHash", "cookies", "session", "displayedCsrf", "databasePath", "schedules", "retention", "requestIds", "mutationControls"],
+    "notes": [
+      "The login password is authentication transport input, not editable configuration.",
+      "Source labels are presentation evidence only; Unit 2 maps only maintainer-approved runtime fields.",
+      "CSRF and head revision IDs stay hidden transport inputs; forged read-only or forbidden values are ignored."
+    ]
+  },
+  "kanagawaTokens": {
+    "palette": "Kanagawa Dragon",
+    "colors": {
+      "sumiInk0": "#0d0c0c",
+      "sumiInk1": "#12120f",
+      "sumiInk2": "#181616",
+      "sumiInk3": "#1D1C19",
+      "sumiInk4": "#282727",
+      "fujiWhite": "#c5c9c5",
+      "oldWhite": "#a6a69c",
+      "waveRed": "#c4746e",
+      "carpYellow": "#c4b28a",
+      "springBlue": "#8ba4b0",
+      "springGreen": "#87a987"
+    }
+  },
+  "visualEnvironment": {
+    "canvas": { "width": 1440, "height": 3796 },
+    "recoveredArtboardViewport": { "width": 1280, "height": 800 },
+    "approvedViewports": [{ "name": "desktop", "width": 1280, "height": 800 }, { "name": "tablet", "width": 768, "height": 1024 }, { "name": "mobile", "width": 390, "height": 844 }],
+    "font": { "family": "IBM Plex Sans", "woff2Path": "public/fonts/IBMPlexSans-Variable.woff2", "woff2Sha256": "18d275659b887e786cbea99db12c0ecb137699fd6ce848f5bff0c21f6257d8ea", "license": "SIL Open Font License 1.1", "licensePath": "public/fonts/OFL-1.1.txt", "upstream": "https://github.com/IBM/plex/releases/tag/v6.4.1", "packageIntegrity": "sha512-fnsipQywHt3zWvsnlyYKMikcVI7E2fEwpiPnIHFqlbByXVfQfANAAeJk1IV4mNnxhppUIDlhU0TzwYwL++Rn2g==" },
+    "browserRunnerImage": "mcr.microsoft.com/playwright:v1.61.1-noble@sha256:cf0daee9b994042e011bc29f20cdff1a9f682a039b43fcd738f7d8a9d3bcd9d6",
+    "screenshotTolerance": { "maxDiffPixels": 0, "animations": "disabled", "caret": "hide", "scale": "css" },
+    "runtimeSnapshotTraceability": "tests/e2e/admin/admin.spec.ts captures login/configuration/stale-conflict/history-restore as login.png/configuration.png/stale-conflict.png/history-restore.png for each approved project; desktop is compared compositionally to the Unit 1 SVG baseline, not asserted pixel-identical to HTML."
+  },
+  "accessibility": {
+    "status": "WCAG 2.2 A/AA automated rules plus manual browser checks; this does not claim full WCAG AAA conformance",
+    "referenceCues": ["2px visible focus rings", "44px action controls", "non-color-only status labels", "explicit state and action copy"],
+    "target": { "wcag": "2.2 A/AA automated rules plus manual checks", "contrast": "normal text at least 7:1; large text at least 4.5:1" }
+  },
+  "maintainerApprovalRequired": [
+    "Approve the recovered source, derived SVG exports, and proposed taxonomy before Unit 2.",
+    "Approve responsive dimensions, canonical heights, WOFF2 license/hash, Linux runner image, and screenshot tolerance before Unit 3.",
+    "Approve the exact WCAG rule set and final accessibility threshold before visual acceptance."
+  ]
+}

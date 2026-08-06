@@ -1,0 +1,2742 @@
+{
+  "version": "0.8.0",
+  "children": [
+    {
+      "type": "frame",
+      "id": "n1",
+      "name": "Job Monitor - Admin UI PR 5",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 1440.0,
+      "height": 3796.0,
+      "cornerRadius": 0.0,
+      "fill": [
+        {
+          "type": "solid",
+          "color": "#0d0c0c"
+        }
+      ],
+      "children": [
+        {
+          "type": "text",
+          "id": "n2",
+          "name": "Board title",
+          "x": 80.0,
+          "y": 28.0,
+          "width": 900.0,
+          "height": 28.0,
+          "content": "JOB MONITOR / PRIVATE ADMIN CONTROL PANEL",
+          "fontFamily": "IBM Plex Sans",
+          "fontSize": 18.0,
+          "fontWeight": 700,
+          "fill": [
+            {
+              "type": "solid",
+              "color": "#c5c9c5"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "n3",
+          "name": "Board subtitle",
+          "x": 80.0,
+          "y": 58.0,
+          "width": 900.0,
+          "height": 22.0,
+          "content": "Kanagawa Dragon | Astro SSR reference | WCAG 2.2 AAA interaction states",
+          "fontFamily": "IBM Plex Sans",
+          "fontSize": 14.0,
+          "fontWeight": 400,
+          "fill": [
+            {
+              "type": "solid",
+              "color": "#a6a69c"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "n4",
+          "name": "01 Login - password error throttled focus",
+          "x": 80.0,
+          "y": 164.0,
+          "width": 1280.0,
+          "height": 800.0,
+          "cornerRadius": 8.0,
+          "fill": [
+            {
+              "type": "solid",
+              "color": "#12120f"
+            }
+          ],
+          "children": [
+            {
+              "type": "text",
+              "id": "n5",
+              "name": "Artboard label",
+              "x": 32.0,
+              "y": 26.0,
+              "width": 400.0,
+              "height": 18.0,
+              "content": "01 / AUTHENTICATION",
+              "fontFamily": "IBM Plex Sans",
+              "fontSize": 12.0,
+              "fontWeight": 700,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#c5c9c5"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "n6",
+              "name": "Login title",
+              "x": 360.0,
+              "y": 122.0,
+              "width": 560.0,
+              "height": 44.0,
+              "content": "Sign in to Job Monitor",
+              "fontFamily": "IBM Plex Sans",
+              "fontSize": 30.0,
+              "fontWeight": 700,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#c5c9c5"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "n7",
+              "name": "Login copy",
+              "x": 360.0,
+              "y": 176.0,
+              "width": 560.0,
+              "height": 24.0,
+              "content": "Single-admin access. Your session is protected by secure server-side cookies.",
+              "fontFamily": "IBM Plex Sans",
+              "fontSize": 15.0,
+              "fontWeight": 400,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#a6a69c"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "n8",
+              "name": "Sign in panel",
+              "x": 360.0,
+              "y": 238.0,
+              "width": 560.0,
+              "height": 390.0,
+              "cornerRadius": 8.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#1D1C19"
+                }
+              ],
+              "children": [
+                {
+                  "type": "text",
+                  "id": "n9",
+                  "name": "Label Administrator password",
+                  "x": 40.0,
+                  "y": 38.0,
+                  "width": 480.0,
+                  "height": 18.0,
+                  "content": "ADMINISTRATOR PASSWORD",
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 12.0,
+                  "fontWeight": 600,
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#c5c9c5"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "n10",
+                  "name": "Password value",
+                  "x": 56.0,
+                  "y": 74.0,
+                  "width": 300.0,
+                  "height": 26.0,
+                  "content": "••••••••••••••••",
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 18.0,
+                  "fontWeight": 400,
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#c5c9c5"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "n11",
+                  "name": "Focus helper",
+                  "x": 40.0,
+                  "y": 116.0,
+                  "width": 480.0,
+                  "height": 18.0,
+                  "content": "Visible 2px focus ring. Paste and password managers are allowed.",
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 12.0,
+                  "fontWeight": 400,
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#c5c9c5"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "n12",
+                  "name": "Auth error title",
+                  "x": 56.0,
+                  "y": 165.0,
+                  "width": 400.0,
+                  "height": 20.0,
+                  "content": "[ERROR] Unable to sign in",
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 14.0,
+                  "fontWeight": 700,
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#c5c9c5"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "n13",
+                  "name": "Auth error message",
+                  "x": 56.0,
+                  "y": 187.0,
+                  "width": 410.0,
+                  "height": 19.0,
+                  "content": "The password is incorrect. Check it and try again.",
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 13.0,
+                  "fontWeight": 400,
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#c5c9c5"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "n14",
+                  "name": "Throttle title",
+                  "x": 56.0,
+                  "y": 246.0,
+                  "width": 400.0,
+                  "height": 20.0,
+                  "content": "[WAIT] Temporarily throttled",
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 14.0,
+                  "fontWeight": 700,
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#c5c9c5"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "n15",
+                  "name": "Throttle message",
+                  "x": 56.0,
+                  "y": 267.0,
+                  "width": 420.0,
+                  "height": 18.0,
+                  "content": "Try again in 00:28. Attempts are rate limited.",
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 13.0,
+                  "fontWeight": 400,
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#c5c9c5"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "n16",
+                  "name": "Sign in",
+                  "x": 40.0,
+                  "y": 324.0,
+                  "width": 480.0,
+                  "height": 20.0,
+                  "content": "Sign in",
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 16.0,
+                  "fontWeight": 700,
+                  "textAlign": "center",
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#c5c9c5"
+                    }
+                  ]
+                },
+                {
+                  "type": "rectangle",
+                  "id": "n112",
+                  "name": "Sign in primary button - 2px focus ring",
+                  "x": 40.0,
+                  "y": 312.0,
+                  "width": 480.0,
+                  "height": 44.0,
+                  "cornerRadius": 6.0,
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#282727"
+                    }
+                  ],
+                  "stroke": {
+                    "thickness": 2.0,
+                    "fill": [
+                      {
+                        "type": "solid",
+                        "color": "#c5c9c5"
+                      }
+                    ]
+                  },
+                  "children": []
+                },
+                {
+                  "type": "rectangle",
+                  "id": "n111",
+                  "name": "Throttle notice panel",
+                  "x": 40.0,
+                  "y": 234.0,
+                  "width": 480.0,
+                  "height": 56.0,
+                  "cornerRadius": 6.0,
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#181616"
+                    }
+                  ],
+                  "stroke": {
+                    "thickness": 2.0,
+                    "fill": [
+                      {
+                        "type": "solid",
+                        "color": "#c4b28a"
+                      }
+                    ]
+                  },
+                  "children": []
+                },
+                {
+                  "type": "rectangle",
+                  "id": "n110",
+                  "name": "Auth error panel",
+                  "x": 40.0,
+                  "y": 152.0,
+                  "width": 480.0,
+                  "height": 66.0,
+                  "cornerRadius": 6.0,
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#181616"
+                    }
+                  ],
+                  "stroke": {
+                    "thickness": 2.0,
+                    "fill": [
+                      {
+                        "type": "solid",
+                        "color": "#c4746e"
+                      }
+                    ]
+                  },
+                  "children": []
+                },
+                {
+                  "type": "rectangle",
+                  "id": "n109",
+                  "name": "Password input focus",
+                  "x": 40.0,
+                  "y": 60.0,
+                  "width": 480.0,
+                  "height": 48.0,
+                  "cornerRadius": 6.0,
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#0d0c0c"
+                    }
+                  ],
+                  "stroke": {
+                    "thickness": 2.0,
+                    "fill": [
+                      {
+                        "type": "solid",
+                        "color": "#8ba4b0"
+                      }
+                    ]
+                  },
+                  "children": []
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "n17",
+              "name": "Login note",
+              "x": 360.0,
+              "y": 660.0,
+              "width": 560.0,
+              "height": 20.0,
+              "content": "Generic error messaging never indicates whether an account exists.",
+              "fontFamily": "IBM Plex Sans",
+              "fontSize": 13.0,
+              "fontWeight": 400,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#a6a69c"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "n18",
+          "name": "02 Configuration editor - validation",
+          "x": 80.0,
+          "y": 1044.0,
+          "width": 1280.0,
+          "height": 800.0,
+          "cornerRadius": 8.0,
+          "fill": [
+            {
+              "type": "solid",
+              "color": "#12120f"
+            }
+          ],
+          "children": [
+            {
+              "type": "text",
+              "id": "n19",
+              "name": "Artboard label",
+              "x": 32.0,
+              "y": 26.0,
+              "width": 500.0,
+              "height": 18.0,
+              "content": "02 / CONFIGURATION EDITOR",
+              "fontFamily": "IBM Plex Sans",
+              "fontSize": 12.0,
+              "fontWeight": 700,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#c5c9c5"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "n20",
+              "name": "Config title",
+              "x": 32.0,
+              "y": 56.0,
+              "width": 700.0,
+              "height": 40.0,
+              "content": "Monitoring configuration",
+              "fontFamily": "IBM Plex Sans",
+              "fontSize": 28.0,
+              "fontWeight": 700,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#c5c9c5"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "n21",
+              "name": "Config copy",
+              "x": 32.0,
+              "y": 102.0,
+              "width": 820.0,
+              "height": 22.0,
+              "content": "Edit company identifiers and monitoring filters. Credentials are intentionally unavailable here.",
+              "fontFamily": "IBM Plex Sans",
+              "fontSize": 14.0,
+              "fontWeight": 400,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#a6a69c"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "n22",
+              "name": "ACTIVE: revision 18",
+              "x": 42.0,
+              "y": 142.0,
+              "width": 136.0,
+              "height": 18.0,
+              "content": "ACTIVE: revision 18",
+              "fontFamily": "IBM Plex Sans",
+              "fontSize": 12.0,
+              "fontWeight": 600,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#c5c9c5"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "n23",
+              "name": "HEAD: revision 18",
+              "x": 210.0,
+              "y": 142.0,
+              "width": 130.0,
+              "height": 18.0,
+              "content": "HEAD: revision 18",
+              "fontFamily": "IBM Plex Sans",
+              "fontSize": 12.0,
+              "fontWeight": 600,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#c5c9c5"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "n24",
+              "name": "Revision note",
+              "x": 370.0,
+              "y": 141.0,
+              "width": 460.0,
+              "height": 20.0,
+              "content": "Last saved by admin at 2026-07-30 19:42 UTC",
+              "fontFamily": "IBM Plex Sans",
+              "fontSize": 13.0,
+              "fontWeight": 400,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#a6a69c"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "n25",
+              "name": "Server validation summary",
+              "x": 32.0,
+              "y": 188.0,
+              "width": 1216.0,
+              "height": 72.0,
+              "cornerRadius": 6.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#181616"
+                }
+              ],
+              "stroke": {
+                "thickness": 2.0,
+                "fill": [
+                  {
+                    "type": "solid",
+                    "color": "#c4746e"
+                  }
+                ]
+              },
+              "children": [
+                {
+                  "type": "text",
+                  "id": "n26",
+                  "name": "Validation title",
+                  "x": 20.0,
+                  "y": 14.0,
+                  "width": 780.0,
+                  "height": 20.0,
+                  "content": "[ERROR] 2 fields need attention before this revision can be saved",
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 14.0,
+                  "fontWeight": 700,
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#c5c9c5"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "n27",
+                  "name": "Validation details",
+                  "x": 20.0,
+                  "y": 38.0,
+                  "width": 780.0,
+                  "height": 19.0,
+                  "content": "Company name: enter a name. Locations: add at least one monitored location.",
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 13.0,
+                  "fontWeight": 400,
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#c5c9c5"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "n28",
+              "name": "Configuration form",
+              "x": 32.0,
+              "y": 280.0,
+              "width": 790.0,
+              "height": 450.0,
+              "cornerRadius": 8.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#1D1C19"
+                }
+              ],
+              "children": [
+                {
+                  "type": "text",
+                  "id": "n29",
+                  "name": "Form title",
+                  "x": 24.0,
+                  "y": 22.0,
+                  "width": 400.0,
+                  "height": 24.0,
+                  "content": "Revision draft",
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 16.0,
+                  "fontWeight": 700,
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#c5c9c5"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "n30",
+                  "name": "Label Company name",
+                  "x": 24.0,
+                  "y": 64.0,
+                  "width": 350.0,
+                  "height": 18.0,
+                  "content": "COMPANY NAME",
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 12.0,
+                  "fontWeight": 600,
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#c5c9c5"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "n31",
+                  "name": "Company name value",
+                  "x": 36.0,
+                  "y": 97.0,
+                  "width": 326.0,
+                  "height": 20.0,
+                  "content": "",
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 14.0,
+                  "fontWeight": 400,
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#c5c9c5"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "n32",
+                  "name": "Company error",
+                  "x": 24.0,
+                  "y": 130.0,
+                  "width": 350.0,
+                  "height": 18.0,
+                  "content": "[ERROR] Enter a company name.",
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 12.0,
+                  "fontWeight": 600,
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#c5c9c5"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "n33",
+                  "name": "Label Company ID",
+                  "x": 410.0,
+                  "y": 64.0,
+                  "width": 350.0,
+                  "height": 18.0,
+                  "content": "COMPANY ID",
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 12.0,
+                  "fontWeight": 600,
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#c5c9c5"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "n34",
+                  "name": "Company ID value",
+                  "x": 422.0,
+                  "y": 97.0,
+                  "width": 326.0,
+                  "height": 20.0,
+                  "content": "acme-industries",
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 14.0,
+                  "fontWeight": 400,
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#c5c9c5"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "n35",
+                  "name": "Label Job board URL",
+                  "x": 24.0,
+                  "y": 164.0,
+                  "width": 736.0,
+                  "height": 18.0,
+                  "content": "JOB BOARD URL",
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 12.0,
+                  "fontWeight": 600,
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#c5c9c5"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "n36",
+                  "name": "Job board URL value",
+                  "x": 36.0,
+                  "y": 197.0,
+                  "width": 712.0,
+                  "height": 20.0,
+                  "content": "https://careers.acme.example/jobs",
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 14.0,
+                  "fontWeight": 400,
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#c5c9c5"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "n37",
+                  "name": "Label Locations",
+                  "x": 24.0,
+                  "y": 264.0,
+                  "width": 350.0,
+                  "height": 18.0,
+                  "content": "LOCATIONS [ERROR: ADD AT LEAST ONE]",
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 12.0,
+                  "fontWeight": 600,
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#c5c9c5"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "n38",
+                  "name": "Locations value",
+                  "x": 36.0,
+                  "y": 297.0,
+                  "width": 326.0,
+                  "height": 20.0,
+                  "content": "",
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 14.0,
+                  "fontWeight": 400,
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#c5c9c5"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "n39",
+                  "name": "Label Keywords",
+                  "x": 410.0,
+                  "y": 264.0,
+                  "width": 350.0,
+                  "height": 18.0,
+                  "content": "KEYWORDS",
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 12.0,
+                  "fontWeight": 600,
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#c5c9c5"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "n40",
+                  "name": "Keywords value",
+                  "x": 422.0,
+                  "y": 297.0,
+                  "width": 326.0,
+                  "height": 20.0,
+                  "content": "platform engineer, backend",
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 14.0,
+                  "fontWeight": 400,
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#c5c9c5"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "n41",
+                  "name": "Restricted note",
+                  "x": 24.0,
+                  "y": 368.0,
+                  "width": 720.0,
+                  "height": 20.0,
+                  "content": "Telegram tokens and chat IDs are never displayed or editable in this panel.",
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 13.0,
+                  "fontWeight": 400,
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#c5c9c5"
+                    }
+                  ]
+                },
+                {
+                  "type": "rectangle",
+                  "id": "n119",
+                  "name": "Keywords input",
+                  "x": 410.0,
+                  "y": 286.0,
+                  "width": 350.0,
+                  "height": 44.0,
+                  "cornerRadius": 6.0,
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#0d0c0c"
+                    }
+                  ],
+                  "stroke": {
+                    "thickness": 2.0,
+                    "fill": [
+                      {
+                        "type": "solid",
+                        "color": "#8ba4b0"
+                      }
+                    ]
+                  },
+                  "children": []
+                },
+                {
+                  "type": "rectangle",
+                  "id": "n118",
+                  "name": "Locations input",
+                  "x": 24.0,
+                  "y": 286.0,
+                  "width": 350.0,
+                  "height": 44.0,
+                  "cornerRadius": 6.0,
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#0d0c0c"
+                    }
+                  ],
+                  "stroke": {
+                    "thickness": 2.0,
+                    "fill": [
+                      {
+                        "type": "solid",
+                        "color": "#c4746e"
+                      }
+                    ]
+                  },
+                  "children": []
+                },
+                {
+                  "type": "rectangle",
+                  "id": "n117",
+                  "name": "Job board URL input",
+                  "x": 24.0,
+                  "y": 186.0,
+                  "width": 736.0,
+                  "height": 44.0,
+                  "cornerRadius": 6.0,
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#0d0c0c"
+                    }
+                  ],
+                  "stroke": {
+                    "thickness": 2.0,
+                    "fill": [
+                      {
+                        "type": "solid",
+                        "color": "#8ba4b0"
+                      }
+                    ]
+                  },
+                  "children": []
+                },
+                {
+                  "type": "rectangle",
+                  "id": "n116",
+                  "name": "Company ID input",
+                  "x": 410.0,
+                  "y": 86.0,
+                  "width": 350.0,
+                  "height": 44.0,
+                  "cornerRadius": 6.0,
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#0d0c0c"
+                    }
+                  ],
+                  "stroke": {
+                    "thickness": 2.0,
+                    "fill": [
+                      {
+                        "type": "solid",
+                        "color": "#8ba4b0"
+                      }
+                    ]
+                  },
+                  "children": []
+                },
+                {
+                  "type": "rectangle",
+                  "id": "n115",
+                  "name": "Company name input",
+                  "x": 24.0,
+                  "y": 86.0,
+                  "width": 350.0,
+                  "height": 44.0,
+                  "cornerRadius": 6.0,
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#0d0c0c"
+                    }
+                  ],
+                  "stroke": {
+                    "thickness": 2.0,
+                    "fill": [
+                      {
+                        "type": "solid",
+                        "color": "#c4746e"
+                      }
+                    ]
+                  },
+                  "children": []
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "n42",
+              "name": "Save revision panel",
+              "x": 850.0,
+              "y": 280.0,
+              "width": 398.0,
+              "height": 450.0,
+              "cornerRadius": 8.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#1D1C19"
+                }
+              ],
+              "children": [
+                {
+                  "type": "text",
+                  "id": "n43",
+                  "name": "Save heading",
+                  "x": 24.0,
+                  "y": 26.0,
+                  "width": 330.0,
+                  "height": 26.0,
+                  "content": "Save a new revision",
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 18.0,
+                  "fontWeight": 700,
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#c5c9c5"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "n44",
+                  "name": "Save body",
+                  "x": 24.0,
+                  "y": 66.0,
+                  "width": 340.0,
+                  "height": 42.0,
+                  "content": "Saving creates an immutable revision and checks the latest server version.",
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 14.0,
+                  "fontWeight": 400,
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#c5c9c5"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "n45",
+                  "name": "Status label",
+                  "x": 40.0,
+                  "y": 148.0,
+                  "width": 300.0,
+                  "height": 17.0,
+                  "content": "CURRENT SERVER REVISION",
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 11.0,
+                  "fontWeight": 700,
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#c5c9c5"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "n46",
+                  "name": "Status value",
+                  "x": 40.0,
+                  "y": 172.0,
+                  "width": 300.0,
+                  "height": 28.0,
+                  "content": "18 active",
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 20.0,
+                  "fontWeight": 700,
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#c5c9c5"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "n47",
+                  "name": "Status detail",
+                  "x": 40.0,
+                  "y": 202.0,
+                  "width": 300.0,
+                  "height": 18.0,
+                  "content": "No Telegram secrets are included.",
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 12.0,
+                  "fontWeight": 400,
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#a6a69c"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "n48",
+                  "name": "Save as new revision",
+                  "x": 24.0,
+                  "y": 356.0,
+                  "width": 350.0,
+                  "height": 20.0,
+                  "content": "Save as new revision",
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 16.0,
+                  "fontWeight": 700,
+                  "textAlign": "center",
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#c5c9c5"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "n49",
+                  "name": "Save only primary action",
+                  "x": 24.0,
+                  "y": 398.0,
+                  "width": 350.0,
+                  "height": 18.0,
+                  "content": "No direct overwrite action is available.",
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 12.0,
+                  "fontWeight": 400,
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#c5c9c5"
+                    }
+                  ]
+                },
+                {
+                  "type": "rectangle",
+                  "id": "n121",
+                  "name": "Save primary button",
+                  "x": 24.0,
+                  "y": 344.0,
+                  "width": 350.0,
+                  "height": 44.0,
+                  "cornerRadius": 6.0,
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#282727"
+                    }
+                  ],
+                  "stroke": {
+                    "thickness": 2.0,
+                    "fill": [
+                      {
+                        "type": "solid",
+                        "color": "#8ba4b0"
+                      }
+                    ]
+                  },
+                  "children": []
+                },
+                {
+                  "type": "rectangle",
+                  "id": "n120",
+                  "name": "Current revision status",
+                  "x": 24.0,
+                  "y": 132.0,
+                  "width": 350.0,
+                  "height": 86.0,
+                  "cornerRadius": 6.0,
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#0d0c0c"
+                    }
+                  ],
+                  "stroke": {
+                    "thickness": 2.0,
+                    "fill": [
+                      {
+                        "type": "solid",
+                        "color": "#8ba4b0"
+                      }
+                    ]
+                  },
+                  "children": []
+                }
+              ]
+            },
+            {
+              "type": "rectangle",
+              "id": "n114",
+              "name": "Head revision badge",
+              "x": 200.0,
+              "y": 138.0,
+              "width": 150.0,
+              "height": 24.0,
+              "cornerRadius": 12.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#282727"
+                }
+              ],
+              "stroke": {
+                "thickness": 2.0,
+                "fill": [
+                  {
+                    "type": "solid",
+                    "color": "#8ba4b0"
+                  }
+                ]
+              },
+              "children": []
+            },
+            {
+              "type": "rectangle",
+              "id": "n113",
+              "name": "Active revision badge",
+              "x": 32.0,
+              "y": 138.0,
+              "width": 156.0,
+              "height": 24.0,
+              "cornerRadius": 12.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#282727"
+                }
+              ],
+              "stroke": {
+                "thickness": 2.0,
+                "fill": [
+                  {
+                    "type": "solid",
+                    "color": "#87a987"
+                  }
+                ]
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "n50",
+          "name": "03 Optimistic conflict - stale revision",
+          "x": 80.0,
+          "y": 1924.0,
+          "width": 1280.0,
+          "height": 800.0,
+          "cornerRadius": 8.0,
+          "fill": [
+            {
+              "type": "solid",
+              "color": "#12120f"
+            }
+          ],
+          "children": [
+            {
+              "type": "text",
+              "id": "n51",
+              "name": "Artboard label",
+              "x": 32.0,
+              "y": 26.0,
+              "width": 500.0,
+              "height": 18.0,
+              "content": "03 / OPTIMISTIC CONFLICT",
+              "fontFamily": "IBM Plex Sans",
+              "fontSize": 12.0,
+              "fontWeight": 700,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#c5c9c5"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "n52",
+              "name": "Conflict title",
+              "x": 32.0,
+              "y": 56.0,
+              "width": 720.0,
+              "height": 40.0,
+              "content": "A newer revision was saved",
+              "fontFamily": "IBM Plex Sans",
+              "fontSize": 28.0,
+              "fontWeight": 700,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#c5c9c5"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "n53",
+              "name": "Conflict copy",
+              "x": 32.0,
+              "y": 102.0,
+              "width": 800.0,
+              "height": 22.0,
+              "content": "Your submitted values are preserved below. Nothing has been overwritten.",
+              "fontFamily": "IBM Plex Sans",
+              "fontSize": 14.0,
+              "fontWeight": 400,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#a6a69c"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "n54",
+              "name": "Conflict notice",
+              "x": 32.0,
+              "y": 146.0,
+              "width": 1216.0,
+              "height": 96.0,
+              "cornerRadius": 6.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#181616"
+                }
+              ],
+              "stroke": {
+                "thickness": 2.0,
+                "fill": [
+                  {
+                    "type": "solid",
+                    "color": "#c4746e"
+                  }
+                ]
+              },
+              "children": [
+                {
+                  "type": "text",
+                  "id": "n55",
+                  "name": "Conflict notice title",
+                  "x": 20.0,
+                  "y": 18.0,
+                  "width": 900.0,
+                  "height": 24.0,
+                  "content": "[CONFLICT] Save blocked: revision 18 is stale; revision 19 is now active.",
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 16.0,
+                  "fontWeight": 700,
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#c5c9c5"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "n56",
+                  "name": "Conflict notice body",
+                  "x": 20.0,
+                  "y": 50.0,
+                  "width": 900.0,
+                  "height": 20.0,
+                  "content": "Review the latest values before retrying. Retrying always creates a new immutable revision.",
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 13.0,
+                  "fontWeight": 400,
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#c5c9c5"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "n57",
+                  "name": "NO SILENT OVERWRITE",
+                  "x": 1010.0,
+                  "y": 22.0,
+                  "width": 160.0,
+                  "height": 18.0,
+                  "content": "NO SILENT OVERWRITE",
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 12.0,
+                  "fontWeight": 600,
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#c5c9c5"
+                    }
+                  ]
+                },
+                {
+                  "type": "rectangle",
+                  "id": "n122",
+                  "name": "No silent overwrite badge",
+                  "x": 1000.0,
+                  "y": 18.0,
+                  "width": 180.0,
+                  "height": 24.0,
+                  "cornerRadius": 12.0,
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#282727"
+                    }
+                  ],
+                  "children": []
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "n58",
+              "name": "Submitted values preserved",
+              "x": 32.0,
+              "y": 266.0,
+              "width": 754.0,
+              "height": 422.0,
+              "cornerRadius": 8.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#1D1C19"
+                }
+              ],
+              "children": [
+                {
+                  "type": "text",
+                  "id": "n59",
+                  "name": "Submitted heading",
+                  "x": 24.0,
+                  "y": 22.0,
+                  "width": 500.0,
+                  "height": 24.0,
+                  "content": "Your submitted values (preserved)",
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 16.0,
+                  "fontWeight": 700,
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#c5c9c5"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "n60",
+                  "name": "Submitted detail",
+                  "x": 24.0,
+                  "y": 50.0,
+                  "width": 600.0,
+                  "height": 20.0,
+                  "content": "Based on revision 18 at 2026-07-30 19:42 UTC",
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 13.0,
+                  "fontWeight": 400,
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#c5c9c5"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "n61",
+                  "name": "Label Company name",
+                  "x": 24.0,
+                  "y": 94.0,
+                  "width": 706.0,
+                  "height": 18.0,
+                  "content": "COMPANY NAME",
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 12.0,
+                  "fontWeight": 600,
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#c5c9c5"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "n62",
+                  "name": "Company name value",
+                  "x": 36.0,
+                  "y": 127.0,
+                  "width": 682.0,
+                  "height": 20.0,
+                  "content": "Acme Industries",
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 14.0,
+                  "fontWeight": 400,
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#c5c9c5"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "n63",
+                  "name": "Label Locations",
+                  "x": 24.0,
+                  "y": 194.0,
+                  "width": 706.0,
+                  "height": 18.0,
+                  "content": "LOCATIONS",
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 12.0,
+                  "fontWeight": 600,
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#c5c9c5"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "n64",
+                  "name": "Locations value",
+                  "x": 36.0,
+                  "y": 227.0,
+                  "width": 682.0,
+                  "height": 20.0,
+                  "content": "Berlin, Remote",
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 14.0,
+                  "fontWeight": 400,
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#c5c9c5"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "n65",
+                  "name": "Label Keywords",
+                  "x": 24.0,
+                  "y": 294.0,
+                  "width": 706.0,
+                  "height": 18.0,
+                  "content": "KEYWORDS",
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 12.0,
+                  "fontWeight": 600,
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#c5c9c5"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "n66",
+                  "name": "Keywords value",
+                  "x": 36.0,
+                  "y": 327.0,
+                  "width": 682.0,
+                  "height": 20.0,
+                  "content": "platform engineer, backend",
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 14.0,
+                  "fontWeight": 400,
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#c5c9c5"
+                    }
+                  ]
+                },
+                {
+                  "type": "rectangle",
+                  "id": "n125",
+                  "name": "Submitted keywords input",
+                  "x": 24.0,
+                  "y": 316.0,
+                  "width": 706.0,
+                  "height": 44.0,
+                  "cornerRadius": 6.0,
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#0d0c0c"
+                    }
+                  ],
+                  "stroke": {
+                    "thickness": 2.0,
+                    "fill": [
+                      {
+                        "type": "solid",
+                        "color": "#8ba4b0"
+                      }
+                    ]
+                  },
+                  "children": []
+                },
+                {
+                  "type": "rectangle",
+                  "id": "n124",
+                  "name": "Submitted locations input",
+                  "x": 24.0,
+                  "y": 216.0,
+                  "width": 706.0,
+                  "height": 44.0,
+                  "cornerRadius": 6.0,
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#0d0c0c"
+                    }
+                  ],
+                  "stroke": {
+                    "thickness": 2.0,
+                    "fill": [
+                      {
+                        "type": "solid",
+                        "color": "#8ba4b0"
+                      }
+                    ]
+                  },
+                  "children": []
+                },
+                {
+                  "type": "rectangle",
+                  "id": "n123",
+                  "name": "Submitted company input",
+                  "x": 24.0,
+                  "y": 116.0,
+                  "width": 706.0,
+                  "height": 44.0,
+                  "cornerRadius": 6.0,
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#0d0c0c"
+                    }
+                  ],
+                  "stroke": {
+                    "thickness": 2.0,
+                    "fill": [
+                      {
+                        "type": "solid",
+                        "color": "#8ba4b0"
+                      }
+                    ]
+                  },
+                  "children": []
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "n67",
+              "name": "Latest revision action panel",
+              "x": 814.0,
+              "y": 266.0,
+              "width": 434.0,
+              "height": 422.0,
+              "cornerRadius": 8.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#1D1C19"
+                }
+              ],
+              "children": [
+                {
+                  "type": "text",
+                  "id": "n68",
+                  "name": "Latest heading",
+                  "x": 24.0,
+                  "y": 24.0,
+                  "width": 370.0,
+                  "height": 26.0,
+                  "content": "Server is at revision 19",
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 18.0,
+                  "fontWeight": 700,
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#c5c9c5"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "n69",
+                  "name": "Latest detail",
+                  "x": 24.0,
+                  "y": 66.0,
+                  "width": 370.0,
+                  "height": 46.0,
+                  "content": "Saved by admin at 2026-07-30 19:48 UTC. Compare before applying your draft.",
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 14.0,
+                  "fontWeight": 400,
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#c5c9c5"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "n70",
+                  "name": "Metadata",
+                  "x": 40.0,
+                  "y": 151.0,
+                  "width": 330.0,
+                  "height": 17.0,
+                  "content": "LATEST CHANGED: LOCATIONS",
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 11.0,
+                  "fontWeight": 700,
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#c5c9c5"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "n71",
+                  "name": "Metadata value",
+                  "x": 40.0,
+                  "y": 175.0,
+                  "width": 340.0,
+                  "height": 22.0,
+                  "content": "Berlin, London, Remote",
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 15.0,
+                  "fontWeight": 600,
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#c5c9c5"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "n72",
+                  "name": "Review latest revision",
+                  "x": 24.0,
+                  "y": 290.0,
+                  "width": 386.0,
+                  "height": 20.0,
+                  "content": "Review latest revision",
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 16.0,
+                  "fontWeight": 700,
+                  "textAlign": "center",
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#c5c9c5"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "n73",
+                  "name": "Retry save as revision 20",
+                  "x": 24.0,
+                  "y": 342.0,
+                  "width": 386.0,
+                  "height": 20.0,
+                  "content": "Retry save as revision 20",
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 16.0,
+                  "fontWeight": 700,
+                  "textAlign": "center",
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#c5c9c5"
+                    }
+                  ]
+                },
+                {
+                  "type": "rectangle",
+                  "id": "n128",
+                  "name": "Retry save primary button",
+                  "x": 24.0,
+                  "y": 330.0,
+                  "width": 386.0,
+                  "height": 44.0,
+                  "cornerRadius": 6.0,
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#282727"
+                    }
+                  ],
+                  "stroke": {
+                    "thickness": 2.0,
+                    "fill": [
+                      {
+                        "type": "solid",
+                        "color": "#8ba4b0"
+                      }
+                    ]
+                  },
+                  "children": []
+                },
+                {
+                  "type": "rectangle",
+                  "id": "n127",
+                  "name": "Review latest secondary button",
+                  "x": 24.0,
+                  "y": 278.0,
+                  "width": 386.0,
+                  "height": 44.0,
+                  "cornerRadius": 6.0,
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#1D1C19"
+                    }
+                  ],
+                  "stroke": {
+                    "thickness": 2.0,
+                    "fill": [
+                      {
+                        "type": "solid",
+                        "color": "#8ba4b0"
+                      }
+                    ]
+                  },
+                  "children": []
+                },
+                {
+                  "type": "frame",
+                  "id": "n132",
+                  "name": "Latest revision metadata",
+                  "x": 24.0,
+                  "y": 136.0,
+                  "width": 386.0,
+                  "height": 78.0,
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#0d0c0c"
+                    }
+                  ],
+                  "stroke": {
+                    "thickness": 2.0,
+                    "fill": [
+                      {
+                        "type": "solid",
+                        "color": "#8ba4b0"
+                      }
+                    ]
+                  },
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "n74",
+          "name": "04 Immutable revision history and restore",
+          "x": 80.0,
+          "y": 2804.0,
+          "width": 1280.0,
+          "height": 800.0,
+          "cornerRadius": 8.0,
+          "fill": [
+            {
+              "type": "solid",
+              "color": "#12120f"
+            }
+          ],
+          "children": [
+            {
+              "type": "text",
+              "id": "n75",
+              "name": "Artboard label",
+              "x": 32.0,
+              "y": 26.0,
+              "width": 600.0,
+              "height": 18.0,
+              "content": "04 / REVISION HISTORY & RESTORE",
+              "fontFamily": "IBM Plex Sans",
+              "fontSize": 12.0,
+              "fontWeight": 700,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#c5c9c5"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "n76",
+              "name": "History title",
+              "x": 32.0,
+              "y": 56.0,
+              "width": 780.0,
+              "height": 40.0,
+              "content": "Immutable configuration history",
+              "fontFamily": "IBM Plex Sans",
+              "fontSize": 28.0,
+              "fontWeight": 700,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#c5c9c5"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "n77",
+              "name": "History copy",
+              "x": 32.0,
+              "y": 102.0,
+              "width": 1000.0,
+              "height": 22.0,
+              "content": "Every saved revision remains available. Restoring creates a new revision; it never mutates an old one.",
+              "fontFamily": "IBM Plex Sans",
+              "fontSize": 14.0,
+              "fontWeight": 400,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#a6a69c"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "n78",
+              "name": "Revision history table",
+              "x": 32.0,
+              "y": 150.0,
+              "width": 790.0,
+              "height": 526.0,
+              "cornerRadius": 8.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#1D1C19"
+                }
+              ],
+              "children": [
+                {
+                  "type": "text",
+                  "id": "n79",
+                  "name": "Table title",
+                  "x": 24.0,
+                  "y": 20.0,
+                  "width": 300.0,
+                  "height": 24.0,
+                  "content": "Revision log",
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 16.0,
+                  "fontWeight": 700,
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#c5c9c5"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "n80",
+                  "name": "Header revision",
+                  "x": 24.0,
+                  "y": 64.0,
+                  "width": 100.0,
+                  "height": 17.0,
+                  "content": "REVISION",
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 11.0,
+                  "fontWeight": 700,
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#c5c9c5"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "n81",
+                  "name": "Header status",
+                  "x": 154.0,
+                  "y": 64.0,
+                  "width": 110.0,
+                  "height": 17.0,
+                  "content": "STATUS",
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 11.0,
+                  "fontWeight": 700,
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#c5c9c5"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "n82",
+                  "name": "Header saved",
+                  "x": 292.0,
+                  "y": 64.0,
+                  "width": 180.0,
+                  "height": 17.0,
+                  "content": "SAVED AT",
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 11.0,
+                  "fontWeight": 700,
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#c5c9c5"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "n83",
+                  "name": "Header meta",
+                  "x": 492.0,
+                  "y": 64.0,
+                  "width": 260.0,
+                  "height": 17.0,
+                  "content": "METADATA",
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 11.0,
+                  "fontWeight": 700,
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#c5c9c5"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "n84",
+                  "name": "Revision 20",
+                  "x": 24.0,
+                  "y": 108.0,
+                  "width": 100.0,
+                  "height": 20.0,
+                  "content": "#20",
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 14.0,
+                  "fontWeight": 700,
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#c5c9c5"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "n85",
+                  "name": "ACTIVE",
+                  "x": 164.0,
+                  "y": 108.0,
+                  "width": 110.0,
+                  "height": 18.0,
+                  "content": "ACTIVE [CURRENT]",
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 12.0,
+                  "fontWeight": 600,
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#c5c9c5"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "n86",
+                  "name": "Saved 20",
+                  "x": 292.0,
+                  "y": 108.0,
+                  "width": 180.0,
+                  "height": 20.0,
+                  "content": "2026-07-30 20:02 UTC",
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 13.0,
+                  "fontWeight": 400,
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#c5c9c5"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "n87",
+                  "name": "Meta 20",
+                  "x": 492.0,
+                  "y": 108.0,
+                  "width": 260.0,
+                  "height": 20.0,
+                  "content": "restored from #18",
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 13.0,
+                  "fontWeight": 400,
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#c5c9c5"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "n88",
+                  "name": "Revision 19",
+                  "x": 24.0,
+                  "y": 184.0,
+                  "width": 100.0,
+                  "height": 20.0,
+                  "content": "#19",
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 14.0,
+                  "fontWeight": 700,
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#c5c9c5"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "n89",
+                  "name": "SAVED",
+                  "x": 164.0,
+                  "y": 184.0,
+                  "width": 48.0,
+                  "height": 18.0,
+                  "content": "SAVED",
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 12.0,
+                  "fontWeight": 600,
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#c5c9c5"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "n90",
+                  "name": "Saved 19",
+                  "x": 292.0,
+                  "y": 184.0,
+                  "width": 180.0,
+                  "height": 20.0,
+                  "content": "2026-07-30 19:48 UTC",
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 13.0,
+                  "fontWeight": 400,
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#c5c9c5"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "n91",
+                  "name": "Meta 19",
+                  "x": 492.0,
+                  "y": 184.0,
+                  "width": 260.0,
+                  "height": 20.0,
+                  "content": "locations updated",
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 13.0,
+                  "fontWeight": 400,
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#c5c9c5"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "n92",
+                  "name": "Revision 18",
+                  "x": 24.0,
+                  "y": 260.0,
+                  "width": 100.0,
+                  "height": 20.0,
+                  "content": "#18",
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 14.0,
+                  "fontWeight": 700,
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#c5c9c5"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "n93",
+                  "name": "SAVED",
+                  "x": 164.0,
+                  "y": 260.0,
+                  "width": 48.0,
+                  "height": 18.0,
+                  "content": "SAVED",
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 12.0,
+                  "fontWeight": 600,
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#c5c9c5"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "n94",
+                  "name": "Saved 18",
+                  "x": 292.0,
+                  "y": 260.0,
+                  "width": 180.0,
+                  "height": 20.0,
+                  "content": "2026-07-30 19:42 UTC",
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 13.0,
+                  "fontWeight": 400,
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#c5c9c5"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "n95",
+                  "name": "Meta 18",
+                  "x": 492.0,
+                  "y": 260.0,
+                  "width": 260.0,
+                  "height": 20.0,
+                  "content": "keywords updated",
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 13.0,
+                  "fontWeight": 400,
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#c5c9c5"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "n96",
+                  "name": "Revision 17",
+                  "x": 24.0,
+                  "y": 336.0,
+                  "width": 100.0,
+                  "height": 20.0,
+                  "content": "#17",
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 14.0,
+                  "fontWeight": 700,
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#c5c9c5"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "n97",
+                  "name": "SAVED",
+                  "x": 164.0,
+                  "y": 336.0,
+                  "width": 48.0,
+                  "height": 18.0,
+                  "content": "SAVED",
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 12.0,
+                  "fontWeight": 600,
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#c5c9c5"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "n98",
+                  "name": "Saved 17",
+                  "x": 292.0,
+                  "y": 336.0,
+                  "width": 180.0,
+                  "height": 20.0,
+                  "content": "2026-07-30 19:10 UTC",
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 13.0,
+                  "fontWeight": 400,
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#c5c9c5"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "n99",
+                  "name": "Meta 17",
+                  "x": 492.0,
+                  "y": 336.0,
+                  "width": 260.0,
+                  "height": 20.0,
+                  "content": "initial draft",
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 13.0,
+                  "fontWeight": 400,
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#c5c9c5"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "n100",
+              "name": "Restore confirmation and success",
+              "x": 850.0,
+              "y": 150.0,
+              "width": 398.0,
+              "height": 526.0,
+              "cornerRadius": 8.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#1D1C19"
+                }
+              ],
+              "children": [
+                {
+                  "type": "text",
+                  "id": "n101",
+                  "name": "Restore heading",
+                  "x": 24.0,
+                  "y": 24.0,
+                  "width": 340.0,
+                  "height": 26.0,
+                  "content": "Restore revision 18",
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 18.0,
+                  "fontWeight": 700,
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#c5c9c5"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "n102",
+                  "name": "Restore detail",
+                  "x": 24.0,
+                  "y": 66.0,
+                  "width": 340.0,
+                  "height": 44.0,
+                  "content": "This will copy revision 18 into a new revision. Revision 18 stays unchanged.",
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 14.0,
+                  "fontWeight": 400,
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#c5c9c5"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "n103",
+                  "name": "Confirmation title",
+                  "x": 40.0,
+                  "y": 151.0,
+                  "width": 300.0,
+                  "height": 20.0,
+                  "content": "[CONFIRM] Confirmation required",
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 14.0,
+                  "fontWeight": 700,
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#c5c9c5"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "n104",
+                  "name": "Confirmation copy",
+                  "x": 40.0,
+                  "y": 176.0,
+                  "width": 300.0,
+                  "height": 36.0,
+                  "content": "Review the selected revision before creating revision 21.",
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 13.0,
+                  "fontWeight": 400,
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#c5c9c5"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "n105",
+                  "name": "Restore as new revision",
+                  "x": 24.0,
+                  "y": 264.0,
+                  "width": 350.0,
+                  "height": 20.0,
+                  "content": "Restore as new revision",
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 16.0,
+                  "fontWeight": 700,
+                  "textAlign": "center",
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#c5c9c5"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "n106",
+                  "name": "Success title",
+                  "x": 40.0,
+                  "y": 332.0,
+                  "width": 300.0,
+                  "height": 20.0,
+                  "content": "[SUCCESS] Revision 21 created and active",
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 14.0,
+                  "fontWeight": 700,
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#c5c9c5"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "n107",
+                  "name": "Success copy",
+                  "x": 40.0,
+                  "y": 356.0,
+                  "width": 300.0,
+                  "height": 20.0,
+                  "content": "Restore completed at 2026-07-30 20:05 UTC.",
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 13.0,
+                  "fontWeight": 400,
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#c5c9c5"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "n108",
+                  "name": "Success note",
+                  "x": 24.0,
+                  "y": 438.0,
+                  "width": 350.0,
+                  "height": 20.0,
+                  "content": "The history remains immutable and auditable.",
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 13.0,
+                  "fontWeight": 400,
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#c5c9c5"
+                    }
+                  ]
+                },
+                {
+                  "type": "rectangle",
+                  "id": "n131",
+                  "name": "Restore success panel",
+                  "x": 24.0,
+                  "y": 316.0,
+                  "width": 350.0,
+                  "height": 92.0,
+                  "cornerRadius": 6.0,
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#181616"
+                    }
+                  ],
+                  "stroke": {
+                    "thickness": 2.0,
+                    "fill": [
+                      {
+                        "type": "solid",
+                        "color": "#87a987"
+                      }
+                    ]
+                  },
+                  "children": []
+                },
+                {
+                  "type": "rectangle",
+                  "id": "n130",
+                  "name": "Restore destructive button",
+                  "x": 24.0,
+                  "y": 252.0,
+                  "width": 350.0,
+                  "height": 44.0,
+                  "cornerRadius": 6.0,
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#282727"
+                    }
+                  ],
+                  "stroke": {
+                    "thickness": 2.0,
+                    "fill": [
+                      {
+                        "type": "solid",
+                        "color": "#c4746e"
+                      }
+                    ]
+                  },
+                  "children": []
+                },
+                {
+                  "type": "rectangle",
+                  "id": "n129",
+                  "name": "Restore confirmation panel",
+                  "x": 24.0,
+                  "y": 136.0,
+                  "width": 350.0,
+                  "height": 94.0,
+                  "cornerRadius": 6.0,
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#181616"
+                    }
+                  ],
+                  "stroke": {
+                    "thickness": 2.0,
+                    "fill": [
+                      {
+                        "type": "solid",
+                        "color": "#c4b28a"
+                      }
+                    ]
+                  },
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "n133",
+          "name": "WCAG 2.2 AAA annotation strip",
+          "x": 80.0,
+          "y": 96.0,
+          "width": 1280.0,
+          "height": 44.0,
+          "cornerRadius": 6.0,
+          "fill": [
+            {
+              "type": "solid",
+              "color": "#1D1C19"
+            }
+          ],
+          "stroke": {
+            "thickness": 2.0,
+            "fill": [
+              {
+                "type": "solid",
+                "color": "#8ba4b0"
+              }
+            ]
+          },
+          "children": [
+            {
+              "type": "text",
+              "id": "n134",
+              "name": "AAA annotation",
+              "x": 16.0,
+              "y": 13.0,
+              "width": 1248.0,
+              "height": 18.0,
+              "content": "WCAG 2.2 AAA TARGET  |  #c5c9c5 on #0d0c0c 11.65:1  |  44px targets  |  visible 2px focus ring",
+              "fontFamily": "IBM Plex Sans",
+              "fontSize": 12.0,
+              "fontWeight": 600,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#c5c9c5"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "designMd": {
+    "raw": "# Design System: Job Monitor - Kanagawa Dragon\n\n## Theme\n- Root: `#0d0c0c` (dragonBlack0)\n- Artboards: `#12120f` (dragonBlack1)\n- Panels: `#1D1C19` (dragonBlack2); notices: `#181616` (dragonBlack3); controls: `#282727` (dragonBlack4)\n- Primary text: `#c5c9c5` (dragonWhite); supporting text: `#a6a69c` (dragonGray)\n- Accents are boundaries and cues only: blue `#8ba4b0`, green `#87a987`, red `#c4746e`, yellow `#c4b28a`.\n\n## Accessibility Target\n- WCAG 2.2 AAA target, using WCAG relative luminance with sRGB linearization.\n- Verified normal-text pairs: `#c5c9c5` on `#0d0c0c` 11.65:1; `#a6a69c` on `#0d0c0c` 7.95:1; `#a6a69c` on `#12120f` 7.64:1; `#c5c9c5` on `#1D1C19` 10.17:1; `#c5c9c5` on `#181616` 10.74:1; `#c5c9c5` on `#282727` 8.88:1.\n- Form boundaries use 2px Dragon accent strokes; primary and password focus are explicit 2px visible perimeters.\n- Buttons are at least 44px high. State meanings use explicit labels such as `[ERROR]`, `[CONFLICT]`, `[CONFIRM]`, and `[SUCCESS]`, not color alone.\n- Authentication permits paste and password managers. Errors include a summary and field-level correction guidance.\n\n## Typography Rules\n**Primary Font Family:** IBM Plex Sans\n",
+    "projectName": "Job Monitor - Kanagawa Dragon",
+    "visualTheme": "- Root: `#0d0c0c` (dragonBlack0)\n- Artboards: `#12120f` (dragonBlack1)\n- Panels: `#1D1C19` (dragonBlack2); notices: `#181616` (dragonBlack3); controls: `#282727` (dragonBlack4)\n- Primary text: `#c5c9c5` (dragonWhite); supporting text: `#a6a69c` (dragonGray)\n- Accents are boundaries and cues only: blue `#8ba4b0`, green `#87a987`, red `#c4746e`, yellow `#c4b28a`.",
+    "colorPalette": [
+      {
+        "name": "Root: `",
+        "hex": "#0D0C0C",
+        "role": "` (dragonBlack0)"
+      },
+      {
+        "name": "Artboards: `",
+        "hex": "#12120F",
+        "role": "` (dragonBlack1)"
+      },
+      {
+        "name": "Panels: `",
+        "hex": "#1D1C19",
+        "role": "` (dragonBlack2); notices: `#181616` (dragonBlack3); controls: `#282727` (dragonBlack4)"
+      },
+      {
+        "name": "Primary text: `",
+        "hex": "#C5C9C5",
+        "role": "` (dragonWhite); supporting text: `#a6a69c` (dragonGray)"
+      },
+      {
+        "name": "Accents are boundaries and cues only: blue `",
+        "hex": "#8BA4B0",
+        "role": "`, green `#87a987`, red `#c4746e`, yellow `#c4b28a`."
+      },
+      {
+        "name": "Verified normal-text pairs: `",
+        "hex": "#C5C9C5",
+        "role": "` on `#0d0c0c` 11.65:1; `#a6a69c` on `#0d0c0c` 7.95:1; `#a6a69c` on `#12120f` 7.64:1; `#c5c9c5` on `#1D1C19` 10.17:1; `#c5c9c5` on `#181616` 10.74:1; `#c5c9c5` on `#282727` 8.88:1."
+      }
+    ],
+    "typography": {
+      "fontFamily": "IBM Plex Sans",
+      "scale": "**Primary Font Family:** IBM Plex Sans"
+    },
+    "componentStyles": "- WCAG 2.2 AAA target, using WCAG relative luminance with sRGB linearization.\n- Verified normal-text pairs: `#c5c9c5` on `#0d0c0c` 11.65:1; `#a6a69c` on `#0d0c0c` 7.95:1; `#a6a69c` on `#12120f` 7.64:1; `#c5c9c5` on `#1D1C19` 10.17:1; `#c5c9c5` on `#181616` 10.74:1; `#c5c9c5` on `#282727` 8.88:1.\n- Form boundaries use 2px Dragon accent strokes; primary and password focus are explicit 2px visible perimeters.\n- Buttons are at least 44px high. State meanings use explicit labels such as `[ERROR]`, `[CONFLICT]`, `[CONFIRM]`, and `[SUCCESS]`, not color alone.\n- Authentication permits paste and password managers. Errors include a summary and field-level correction guidance."
+  }
+}

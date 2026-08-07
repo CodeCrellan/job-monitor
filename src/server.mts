@@ -1,5 +1,6 @@
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from 'node:http';
 import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { AdminActions } from './actions/index.js';
 import { AdminAuth, AUTH, type AuthClock } from './admin/auth.js';
 import { blankValues, formConfiguration, pageContext, pageForm, pageValues, renderAdminPage, PAGE, type AdminPage, type AdminPageValues } from './admin/pages.js';
@@ -10,6 +11,7 @@ import type { ConfigRepository, ConfigurationResult } from './storage/config-rep
 import type { DatabaseManager } from './storage/database.js';
 
 const CONTENT = { JSON: { 'content-type': 'application/json; charset=utf-8' }, HTML: { 'content-type': 'text/html; charset=utf-8' } } as const;
+const ADMIN_FONT = { PATH: '/fonts/IBMPlexSans-Variable.woff2', FILE: join(process.cwd(), 'dist/astro/client/fonts/IBMPlexSans-Variable.woff2'), CONTENT: { 'content-type': 'font/woff2' } } as const;
 const PRIVATE_HOST = '127.0.0.1';
 export interface SsrLocals { page: AdminPage; }
 export interface AdminSsrHandler { (request: IncomingMessage, response: ServerResponse, next: () => void, locals: SsrLocals): void; }
@@ -46,6 +48,7 @@ export function createAdminServer(dependencies: ServerDependencies): Server {
           response.setHeader('set-cookie', [cookie('admin_session', attempt.token, true), cookie('admin_csrf', attempt.csrf, false)]); if (html(request)) { response.writeHead(303, { location: '/admin' }); response.end(); } else send(response, 204);
         } catch { if (html(request)) view(request, response, 400, page(PAGE.LOGIN, '', undefined, 'Login failed. Check your credentials and try again.')); else send(response, 400, { error: 'invalid request' }); } return;
       }
+      if (path === ADMIN_FONT.PATH && method === 'GET') { try { const font = readFileSync(ADMIN_FONT.FILE); response.writeHead(200, ADMIN_FONT.CONTENT); response.end(font); } catch { send(response, 404, { error: 'not found' }); } return; }
       if (path !== '/admin' && !path.startsWith('/admin/')) { send(response, 404, { error: 'not found' }); return; }
       const values = cookies(request.headers); const session = auth.authorize(values.admin_session); if (session === AUTH.UNAUTHORIZED) { if (html(request)) view(request, response, 401, page(PAGE.LOGIN)); else send(response, 401, { error: 'unauthorized' }); return; }
       const csrf = request.headers['x-csrf-token']; const authorized = (proof: string | undefined): boolean => request.headers.origin === origin && auth.csrf(session, proof);

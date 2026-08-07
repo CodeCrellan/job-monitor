@@ -1,4 +1,4 @@
-import { mkdtempSync, rmSync } from 'node:fs';
+import { mkdtempSync, readFileSync, renameSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -38,6 +38,21 @@ try {
   assert(address && typeof address !== 'string', 'server did not bind');
   const base = `http://127.0.0.1:${address.port}`;
   const request = (path, init = {}) => fetch(`${base}${path}`, { redirect: 'manual', ...init, headers: { accept: 'text/html', ...(init.headers ?? {}) } });
+
+  const font = await request('/fonts/IBMPlexSans-Variable.woff2');
+  const fontBytes = Buffer.from(await font.arrayBuffer());
+  assert(font.status === 200 && font.headers.get('content-type') === 'font/woff2', `font response ${font.status} ${font.headers.get('content-type')}`);
+  const fontFile = join(root, 'dist/astro/client/fonts/IBMPlexSans-Variable.woff2');
+  assert(fontBytes.length > 0 && fontBytes.equals(readFileSync(fontFile)), 'font bytes differ from build output');
+  const missingFontFile = `${fontFile}.missing`;
+  let missingFont;
+  renameSync(fontFile, missingFontFile);
+  try { missingFont = await request('/fonts/IBMPlexSans-Variable.woff2'); } finally { renameSync(missingFontFile, fontFile); }
+  assert(missingFont.status === 404 && missingFont.headers.get('content-type')?.includes('application/json'), `missing font response ${missingFont.status} ${missingFont.headers.get('content-type')}`);
+  const missingFontBody = await missingFont.text();
+  assert(missingFontBody.includes('"error":"not found"') && !missingFontBody.includes(root), 'missing font leaked server details');
+  assert((await request('/health/live')).status === 200, 'server did not survive missing font');
+  for (const path of ['/outside-admin', '/fonts/%2e%2e/server.mjs']) { const response = await request(path); const body = await response.json(); assert(response.status === 404 && response.headers.get('content-type')?.includes('application/json') && body.error === 'not found', `non-admin boundary ${path} ${response.status}`); }
 
   const anonymous = await request('/admin');
   const anonymousHtml = await anonymous.text();

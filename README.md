@@ -16,7 +16,7 @@ mkdir -p secrets
 node -e "const { randomBytes, scryptSync } = require('node:crypto'); const salt = randomBytes(16); const hash = scryptSync(process.argv[1], salt, 32, { N: 16384, r: 8, p: 1, maxmem: 32 * 1024 * 1024 }); console.log(['scrypt', 16384, 8, 1, salt.toString('base64'), hash.toString('base64')].join('$'))" 'choose-a-long-password' > secrets/admin-password-hash
 ```
 
-Set `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, and the absolute `ADMIN_PASSWORD_HASH_FILE` path in `.env`. Then build and run:
+Set `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, and the absolute host path to `secrets/admin-password-hash` as `ADMIN_PASSWORD_HASH_FILE` in `.env`. Then build and run:
 
 ```bash
 pnpm run build
@@ -56,7 +56,24 @@ location:
   allowVisaSponsorship: false
 ```
 
-YAML bootstraps an empty database once. Afterwards, the SQLite revision history is authoritative. Saving or restoring in `/admin` creates a new immutable revision; concurrent changes are rejected until the operator reloads the latest revision.
+YAML bootstraps an empty database once. Afterwards, the SQLite revision history is authoritative.
+
+## Admin UI
+
+The password-protected admin UI has four runtime states, not four persistent tabs. Only Configuration and History are directly navigable; Login and Conflict appear when their conditions apply.
+
+| State | Route or condition | Operator behavior |
+| --- | --- | --- |
+| Login | Unauthenticated `GET /admin` | Shows the sign-in form. |
+| Configuration | Authenticated `GET /admin` | Edit Greenhouse, Lever, and Ashby company identifiers plus required, bonus, and excluded monitoring filters. |
+| Conflict | A configuration submission uses a stale revision | Review the latest configuration, then retry the intended change. |
+| History / restore | Authenticated `GET /admin/history` | Review immutable revisions and confirm a restore; a restore creates a new immutable revision. |
+
+To reproduce a conflict, sign in in two browser tabs, save a change in the first tab, then submit a change from the second tab without reloading it. The second tab receives the Conflict state rather than overwriting the newer revision.
+
+The Configuration view also shows server-owned read-only context: `matchAll`, experience and location settings, and revision metadata. It never renders secrets or operational values, including Telegram credentials, the admin password-hash path, session/CSRF values, database path, schedules, or retention settings.
+
+Further navigation and UI/UX improvements will be planned separately.
 
 ## Admin Security
 
@@ -88,6 +105,8 @@ Mutating admin requests require the configured origin (`ADMIN_ALLOWED_ORIGIN`, d
 | `./start.sh` | Start `pnpm start` in a detached `tmux` session. Build first. |
 | `pnpm test` | Run Vitest in watch mode. |
 | `pnpm test:run` | Run the test suite once. |
+| `pnpm run test:e2e:admin` | Run Playwright admin UI evidence across desktop, tablet, and mobile Chromium projects. |
+| `pnpm exec playwright install chromium` | Install the Chromium browser required by the admin E2E suite. |
 | `pnpm run typecheck` | Type-check without emitting files. |
 | `pnpm run lint` | Lint source files. |
 
@@ -97,7 +116,7 @@ Compose is the supported persistent deployment. It keeps SQLite data and revisio
 
 ```bash
 cp .env.example .env
-# Set Telegram values and ADMIN_PASSWORD_HASH_FILE in .env.
+# Set Telegram values and an absolute host ADMIN_PASSWORD_HASH_FILE in .env.
 docker compose up --build -d
 curl --fail http://127.0.0.1:3000/health/live
 curl --fail http://127.0.0.1:3000/health/ready
@@ -106,6 +125,8 @@ docker compose stop
 ```
 
 `/health/live` reports that the process is running. `/health/ready` additionally requires valid persisted configuration, a healthy database, and an accepting scheduler. On `docker compose stop`, the service stops accepting work, drains active work, and closes SQLite; a drain timeout exits nonzero.
+
+The production admin build serves its bundled IBM Plex Sans font at `/fonts/IBMPlexSans-Variable.woff2`; the admin Playwright suite waits for that font before taking visual snapshots.
 
 ## Sources And Filters
 
